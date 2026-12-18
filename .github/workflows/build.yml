@@ -28,11 +28,11 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           # newest release that ships a plain CPU Windows build (asset names change between releases)
-          url=$(gh api "repos/ggml-org/whisper.cpp/releases?per_page=10" --jq '[.[].assets[] | select(.name|test("bin-x64.*\\.zip$";"i")) | select(.name|test("blas|cuda|cublas|vulkan|openvino";"i")|not)][0].browser_download_url')
+          url=$(gh api "repos/ggml-org/whisper.cpp/releases?per_page=10" --jq '[.[].assets[] | select(.name|test("bin-(win-cpu-)?x64.*\\.zip$";"i")) | select(.name|test("blas|cuda|cublas|vulkan|openvino";"i")|not)][0].browser_download_url')
           echo "whisper: $url"; gh api "repos/ggml-org/whisper.cpp/releases?per_page=2" --jq ".[].assets[].name"
           test -n "$url" && test "$url" != null
           mkdir -p tmp && curl -fsSL "$url" -o tmp/w.zip
-          unzip -q tmp/w.zip -d tmp/w
+          7z x -y -otmp/w tmp/w.zip > /dev/null
           dir=$(dirname "$(find tmp/w -iname whisper-cli.exe | head -1)")
           mkdir -p vendor/whisper && cp "$dir"/* vendor/whisper/
           ls vendor/whisper
