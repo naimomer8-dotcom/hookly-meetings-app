@@ -60,3 +60,22 @@ test("summary markdown", () => {
   const md = summaryMarkdown({ title: "T", summary: "S", decisions: ["D"], tasks: [{ what: "W" }] }, { when: "now", minutes: 5 });
   assert.match(md, /^# T/); assert.match(md, /## החלטות\n- D/); assert.match(md, /- \[ \] W/);
 });
+
+test("ask: words, archive and context", () => {
+  const fs = require("fs"), os = require("os"), path = require("path");
+  const { words, meetings, context, answer } = require("../src/lib/ask");
+  assert.deepStrictEqual(words("מה סיכמנו עם דנה על התקציב?"), ["דנה", "תקציב"]);
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hm-"));
+  const add = (n, date, s, t) => { const d = path.join(root, n); fs.mkdirSync(d); fs.writeFileSync(path.join(d, "meta.json"), JSON.stringify({ started_at: date })); fs.writeFileSync(path.join(d, "summary.json"), JSON.stringify(s)); fs.writeFileSync(path.join(d, "transcript.txt"), t); };
+  add("2026-12-01 10-00", "2026-12-01T10:00:00Z", { title: "פגישה עם דנה", summary: "סגרנו תקציב", tasks: [{ what: "לשלוח הצעה", who: "אני" }] }, "[0:10] משתתפים: התקציב הוא 20 אלף");
+  add("2026-12-05 10-00", "2026-12-05T10:00:00Z", { title: "צוות", summary: "סטטוס" }, "[0:05] אני: שלום");
+  fs.mkdirSync(path.join(root, "not-done"));
+  const list = meetings(root);
+  assert.deepStrictEqual(list.map((m) => m.date), ["2026-12-05", "2026-12-01"]);
+  const c = context(list, "מה עם התקציב?");
+  assert.match(c, /## 2026-12-05 · צוות[\s\S]*## 2026-12-01 · פגישה עם דנה/);
+  assert.match(c, /משימות: לשלוח הצעה \(אני\)/);
+  assert.match(c, /ציטוטים[\s\S]*התקציב הוא 20 אלף/);
+  return answer({ root, question: "q", ai: {}, complete: async (_ai, sys, q) => (sys.includes("# הארכיון") && q === "q" ? "ok" : "bad") })
+    .then((a) => assert.strictEqual(a, "ok"));
+});

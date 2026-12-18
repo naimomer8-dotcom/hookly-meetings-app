@@ -11,12 +11,12 @@ async function post(url, headers, body) {
 const PROVIDERS = {
   anthropic: {
     label: "Claude (Anthropic)",
-    async summarize({ key, model }, instructions, transcript) {
+    async complete({ key, model }, system, user) {
       const j = await post("https://api.anthropic.com/v1/messages", { "x-api-key": key, "anthropic-version": "2023-06-01" }, {
         model, max_tokens: 4000,
-        // the instructions are the same for every meeting of this client: cached
-        system: [{ type: "text", text: instructions, cache_control: { type: "ephemeral" } }],
-        messages: [{ role: "user", content: "התמלול:\n" + transcript }],
+        // the system text repeats across calls (same instructions / same archive): cached
+        system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+        messages: [{ role: "user", content: user }],
       });
       return (j.content || []).map((c) => c.text || "").join("");
     },
@@ -29,11 +29,11 @@ const PROVIDERS = {
   },
   gemini: {
     label: "Gemini (Google)",
-    async summarize({ key, model }, instructions, transcript) {
+    async complete({ key, model }, system, user, json) {
       const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { "x-goog-api-key": key }, {
-        systemInstruction: { parts: [{ text: instructions }] },
-        contents: [{ role: "user", parts: [{ text: "התמלול:\n" + transcript }] }],
-        generationConfig: { responseMimeType: "application/json" },
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: user }] }],
+        ...(json ? { generationConfig: { responseMimeType: "application/json" } } : {}),
       });
       return (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
     },
@@ -47,10 +47,10 @@ const PROVIDERS = {
   },
   openai: {
     label: "OpenAI",
-    async summarize({ key, model }, instructions, transcript) {
+    async complete({ key, model }, system, user, json) {
       const j = await post("https://api.openai.com/v1/chat/completions", { authorization: "Bearer " + key }, {
-        model, response_format: { type: "json_object" },
-        messages: [{ role: "system", content: instructions }, { role: "user", content: "התמלול:\n" + transcript }],
+        model, ...(json ? { response_format: { type: "json_object" } } : {}),
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
       });
       return j.choices?.[0]?.message?.content || "";
     },
@@ -70,14 +70,17 @@ function pickModel(provider, ids) {
   return sorted[0] || "";
 }
 
-async function summarize(ai, instructions, transcript) {
+async function complete(ai, system, user, json = false) {
   const p = PROVIDERS[ai.provider];
   if (!p) throw new Error("לא נבחר ספק AI");
   if (!ai.key || !ai.model) throw new Error("חסרים מפתח או מודל");
-  const text = await p.summarize(ai, instructions, transcript);
-  const s = parseSummary(text);
+  return p.complete(ai, system, user, json);
+}
+
+async function summarize(ai, instructions, transcript) {
+  const s = parseSummary(await complete(ai, instructions, "התמלול:\n" + transcript, true));
   if (!s) throw new Error("המודל לא החזיר סיכום תקין");
   return s;
 }
 
-module.exports = { PROVIDERS, pickModel, summarize };
+module.exports = { PROVIDERS, pickModel, summarize, complete };

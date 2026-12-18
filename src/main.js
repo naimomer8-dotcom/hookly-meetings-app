@@ -7,7 +7,8 @@ const config = require("./lib/config");
 const setup = require("./lib/setup");
 const wav = require("./lib/wav");
 const { detect } = require("./lib/detect");
-const { PROVIDERS, pickModel } = require("./lib/summarize");
+const { PROVIDERS, pickModel, complete } = require("./lib/summarize");
+const ask = require("./lib/ask");
 const telegram = require("./lib/telegram");
 const hookly = require("./lib/hookly");
 const pipeline = require("./lib/pipeline");
@@ -100,6 +101,35 @@ async function tick() {
   } else seen = 0;
 }
 
+// ---------- the client's bot: "ask your meetings" ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let pollOffset = 0;
+async function pollBot() {
+  for (;;) {
+    // paused while settings are open, so pairing still sees the client's first message
+    if (!cfg.tgToken || !cfg.tgChat || !cfg.aiKey || !cfg.model || settingsWin) { await sleep(5000); continue; }
+    let ups;
+    try { ups = await telegram.call(cfg.tgToken, "getUpdates", { offset: pollOffset, timeout: 50, allowed_updates: ["message"] }); }
+    catch { await sleep(15000); continue; }
+    for (const u of ups) {
+      pollOffset = u.update_id + 1;
+      const m = u.message;
+      if (!m || !m.text || String(m.chat.id) !== String(cfg.tgChat.id)) continue;  // only the paired owner
+      askBot(m.text.trim()).catch(() => null);
+    }
+  }
+}
+
+async function askBot(text) {
+  const token = cfg.tgToken, chat = cfg.tgChat.id;
+  if (/^\/(start|help)/.test(text)) return telegram.send(token, chat, telegram.esc(ask.HELP));
+  telegram.call(token, "sendChatAction", { chat_id: chat, action: "typing" }).catch(() => null);
+  try {
+    const a = await ask.answer({ root: cfg.folder, question: text, complete, ai: { provider: cfg.provider, key: cfg.aiKey, model: cfg.model } });
+    await telegram.send(token, chat, telegram.esc(a));
+  } catch (e) { await telegram.send(token, chat, "לא הצלחתי לענות: " + telegram.esc(e.message)); }
+}
+
 // ---------- tray & windows ----------
 function refreshTray() {
   if (!tray) return;
@@ -172,6 +202,7 @@ app.whenReady().then(() => {
 
   pipeline.pending(cfg.folder).forEach(enqueue);
   setInterval(tick, 10_000);
+  pollBot();
 });
 
 app.on("second-instance", openSettings);
