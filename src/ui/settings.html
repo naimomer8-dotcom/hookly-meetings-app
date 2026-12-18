@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Hookly Meetings</title>
+<style>
+  :root { --bg:#14110f; --card:#1d1916; --line:#2e2823; --txt:#f3ece4; --mute:#a3968a; --gold:#e8b04a; --ember:#e2643b; --ok:#6fcf8f; --bad:#ef6b5b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 Heebo, "Segoe UI", Arial, sans-serif; padding:24px; }
+  h1 { margin:0 0 4px; font-size:22px; background:linear-gradient(90deg,var(--gold),var(--ember)); -webkit-background-clip:text; color:transparent; }
+  .sub { color:var(--mute); margin:0 0 20px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  label { display:block; color:var(--mute); font-size:13px; margin:10px 0 4px; }
+  input[type=text], input[type=password], select { width:100%; min-height:44px; background:#0f0d0b; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font:inherit; direction:ltr; text-align:start; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row > input, .row > select, .row > span { flex:1; }
+  button { min-height:44px; border:0; border-radius:10px; padding:0 16px; font:inherit; font-weight:600; cursor:pointer; background:#2b241f; color:var(--txt); flex:0 0 auto; }
+  button.main { background:linear-gradient(90deg,var(--gold),var(--ember)); color:#1a1410; }
+  .st { font-size:13px; margin-top:6px; min-height:18px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .note { font-size:13px; color:var(--mute); margin-top:8px; }
+  .share { border-color:#5a4422; background:#211b14; }
+  .check { display:flex; gap:10px; align-items:center; margin-top:10px; min-height:44px; color:var(--txt); font-size:15px; }
+  .check input { width:20px; height:20px; }
+  progress { width:100%; height:10px; }
+  footer { display:flex; gap:10px; justify-content:flex-start; position:sticky; bottom:0; padding-top:8px; background:var(--bg); }
+</style></head>
+<body>
+  <h1>Hookly Meetings</h1>
+  <p class="sub">מקליט את הפגישות שלך במחשב הזה, מתמלל כאן, ושולח לך סיכום לבוט הטלגרם שלך.</p>
+
+  <section>
+    <h2>1. מודל ה-AI שמסכם</h2>
+    <label>ספק</label>
+    <select id="provider"><option value="anthropic">Claude (Anthropic)</option><option value="gemini">Gemini (Google)</option><option value="openai">OpenAI</option></select>
+    <label>מפתח API שלך</label>
+    <div class="row"><input id="aiKey" type="password" autocomplete="off"><button id="loadModels">בדוק מפתח</button></div>
+    <label>מודל</label>
+    <select id="model"></select>
+    <div class="st" id="aiSt"></div>
+    <p class="note">הסיכום רץ על המפתח שלך, ישירות מול הספק. התמלול עצמו נעשה במחשב הזה ולא עולה לשום מקום.</p>
+  </section>
+
+  <section>
+    <h2>2. בוט הטלגרם שלך</h2>
+    <p class="note">בטלגרם: פתח את ‎@BotFather, שלח ‎/newbot, תן שם, והעתק את הטוקן לכאן. אחר כך שלח לבוט החדש הודעה כלשהי ולחץ "חבר".</p>
+    <label>טוקן הבוט</label>
+    <div class="row"><input id="tgToken" type="password" autocomplete="off"><button id="pair">חבר</button><button id="tgTest">שלח בדיקה</button></div>
+    <div class="st" id="tgSt"></div>
+  </section>
+
+  <section class="share">
+    <h2>3. חיבור ל-Hookly</h2>
+    <label>מפתח התקנה (מ-Hookly)</label>
+    <div class="row"><input id="hooklyKey" type="password" autocomplete="off"><button id="hooklyCheck">בדוק</button></div>
+    <div class="st" id="hkSt"></div>
+    <p class="note"><b>מה משותף עם Hookly:</b> כשאתה נכנס לפגישה, Hookly מקבלת את שם האפליקציה ונושא הפגישה. בסוף הפגישה היא מקבלת את הסיכום. ההקלטה והתמליל המלא לא יוצאים מהמחשב הזה.</p>
+  </section>
+
+  <section>
+    <h2>4. הקלטה</h2>
+    <label class="check"><input type="checkbox" id="auto"> להקליט אוטומטית כשנכנסים לזום, Meet או Teams</label>
+    <label class="check"><input type="checkbox" id="keepAudio"> לשמור את קובצי האודיו אחרי הסיכום</label>
+    <label>איך לקרוא לך בתמליל</label>
+    <input id="me" type="text" style="direction:rtl">
+    <div class="row" style="margin-top:10px"><span class="note" id="folder" dir="ltr" style="text-align:right"></span><button id="openFolder">פתח תיקייה</button></div>
+  </section>
+
+  <section>
+    <h2>5. מנוע התמלול בעברית</h2>
+    <div class="st" id="mdSt"></div>
+    <progress id="mdProg" max="100" value="0" hidden></progress>
+    <button id="mdDl" hidden>הורד את מודל העברית (1.6GB)</button>
+  </section>
+
+  <footer><button class="main" id="save">שמור</button><span class="st" id="saveSt"></span></footer>
+  <script src="settings.js"></script>
+</body></html>

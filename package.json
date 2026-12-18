@@ -1,0 +1,31 @@
+{
+  "name": "hookly-meetings",
+  "productName": "Hookly Meetings",
+  "version": "0.1.0",
+  "description": "Records meetings on this computer, transcribes them locally and sends a summary to your own Telegram bot",
+  "main": "src/main.js",
+  "author": "Hookly",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "il.co.hookly.meetings",
+    "productName": "Hookly Meetings",
+    "files": ["src/**/*", "package.json"],
+    "extraResources": [{ "from": "vendor/", "to": "vendor/", "filter": ["**/*"] }],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "language": "1037" },
+    "mac": { "target": "dmg", "category": "public.app-category.productivity", "icon": "build/icon.png",
+      "extendInfo": { "NSMicrophoneUsageDescription": "Hookly Meetings records your meetings so they can be summarized.",
+                      "NSScreenCaptureUsageDescription": "Hookly Meetings records the meeting sound coming from your computer." } }
+  }
+}
