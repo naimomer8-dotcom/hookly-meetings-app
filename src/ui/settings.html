@@ -67,7 +67,20 @@
   </section>
 
   <section>
-    <h2>5. מנוע התמלול בעברית</h2>
+    <h2>5. תיוק הסיכומים (לא חובה)</h2>
+    <p class="note">מייל: כתובת Gmail וסיסמת אפליקציה (בחשבון גוגל: אבטחה ← אימות דו-שלבי ← סיסמאות לאפליקציות). לא הסיסמה הרגילה.</p>
+    <label>כתובת המייל ששולחת</label><input id="mailUser" type="text">
+    <label>סיסמת אפליקציה</label><input id="mailPass" type="password" autocomplete="off">
+    <label>לאן לשלוח (ריק = לאותה כתובת)</label><input id="mailTo" type="text">
+    <div class="row" style="margin-top:10px"><span></span><button id="mailTest">שלח מייל בדיקה</button></div>
+    <div class="st" id="mailSt"></div>
+    <label>תיקייה לשמירת כל סיכום (למשל תיקייה בתוך Google Drive)</label>
+    <div class="row"><input id="driveDir" type="text" readonly><button id="pickDrive">בחר</button><button id="clearDrive">נקה</button></div>
+    <label class="check"><input type="checkbox" id="fileTranscript"> לצרף גם את התמליל המלא (למייל ולתיקייה)</label>
+  </section>
+
+  <section>
+    <h2>6. מנוע התמלול בעברית</h2>
     <div class="st" id="mdSt"></div>
     <progress id="mdProg" max="100" value="0" hidden></progress>
     <button id="mdDl" hidden>הורד את מודל העברית (1.6GB)</button>

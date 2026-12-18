@@ -8,6 +8,7 @@ const { ROLE, transcriptText } = require("./prompt");
 const { summarize } = require("./summarize");
 const telegram = require("./telegram");
 const hookly = require("./hookly");
+const file = require("./file");
 
 const readMeta = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, "meta.json"), "utf8")); } catch { return null; } };
 const writeMeta = (dir, m) => fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(m, null, 2));
@@ -42,6 +43,11 @@ async function processMeeting(dir, { cfg, whisper, model, notify = () => {} }) {
     fs.writeFileSync(path.join(dir, "summary.json"), JSON.stringify(s, null, 2));
 
     if (cfg.tgToken && cfg.tgChat) await telegram.send(cfg.tgToken, cfg.tgChat.id, telegram.format(s, { when, minutes }));
+    // filing: a failure here doesn't lose the summary (it's already in Telegram and in the folder)
+    const filed = [];
+    if (cfg.mailUser && cfg.mailPass) await file.email(cfg, s, { when, minutes }, path.join(dir, "transcript.txt")).then(() => filed.push("mail"), (e) => notify("שליחת המייל נכשלה", String(e.message || e)));
+    if (cfg.driveDir) { try { file.copyTo(cfg.driveDir, dir, s, { date: meta.started_at }, cfg.fileTranscript); filed.push("folder"); } catch (e) { notify("השמירה לתיקייה נכשלה", String(e.message || e)); } }
+    meta.filed = filed;
     if (cfg.hooklyKey) await hookly.done(cfg.hooklyKey, { run_id: meta.run_id, app: meta.app, started_at: meta.started_at, duration_s: meta.duration_s, summary: s, model: cfg.model }).catch(() => null);
     if (!cfg.keepAudio) for (const n of ["mic", "sys"]) fs.rmSync(wav(n), { force: true });
     Object.assign(meta, { status: "done", title: s.title, error: null }); writeMeta(dir, meta);

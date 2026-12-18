@@ -1,6 +1,6 @@
 // Hookly Meetings: a tray app. It notices a Zoom / Meet / Teams call, records the mic and the computer's sound,
 // then transcribes, summarizes and sends the summary to the client's own Telegram bot.
-const { app, BrowserWindow, Tray, Menu, ipcMain, session, desktopCapturer, Notification, shell, nativeImage, powerSaveBlocker } = require("electron");
+const { dialog, app, BrowserWindow, Tray, Menu, ipcMain, session, desktopCapturer, Notification, shell, nativeImage, powerSaveBlocker } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const config = require("./lib/config");
@@ -12,6 +12,7 @@ const ask = require("./lib/ask");
 const telegram = require("./lib/telegram");
 const hookly = require("./lib/hookly");
 const pipeline = require("./lib/pipeline");
+const file = require("./lib/file");
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
@@ -179,6 +180,14 @@ ipcMain.handle("tg:test", safe(async (_e, token, chat) => { await telegram.send(
 ipcMain.handle("hookly:check", safe((_e, key) => hookly.check(key)));
 ipcMain.handle("model:status", () => ({ whisper: !!setup.whisperBin(), model: setup.modelReady(), downloading: !!downloading }));
 ipcMain.handle("model:download", safe(async () => { await ensureModel(); return {}; }));
+ipcMain.handle("folder:pick", async () => {
+  const r = await dialog.showOpenDialog(settingsWin, { title: "תיקייה לסיכומים (למשל בתוך Google Drive)", properties: ["openDirectory", "createDirectory"] });
+  return r.canceled ? null : r.filePaths[0];
+});
+ipcMain.handle("mail:test", safe(async (_e, c) => {
+  await file.email({ ...cfg, ...c }, { title: "בדיקה מ-Hookly Meetings", summary: "אם המייל הזה הגיע, סיכומי הפגישות יגיעו לכאן." }, { when: new Date().toLocaleString("he-IL") });
+  return {};
+}));
 ipcMain.handle("folder:open", () => { fs.mkdirSync(cfg.folder, { recursive: true }); shell.openPath(cfg.folder); });
 
 // ---------- start ----------

@@ -79,3 +79,15 @@ test("ask: words, archive and context", () => {
   return answer({ root, question: "q", ai: {}, complete: async (_ai, sys, q) => (sys.includes("# הארכיון") && q === "q" ? "ok" : "bad") })
     .then((a) => assert.strictEqual(a, "ok"));
 });
+
+test("filing: copy to folder and email html", () => {
+  const fs = require("fs"), os = require("os"), path = require("path");
+  const { copyTo, emailHtml, safeName } = require("../src/lib/file");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hm-")), dest = path.join(dir, "drive");
+  fs.writeFileSync(path.join(dir, "summary.md"), "# x"); fs.writeFileSync(path.join(dir, "transcript.txt"), "t");
+  const base = copyTo(dest, dir, { title: "פגישה עם דנה: תקציב/2027" }, { date: "2026-12-19T10:00:00Z" }, true);
+  assert.strictEqual(base, "2026-12-19 פגישה עם דנה תקציב2027");
+  assert.deepStrictEqual(fs.readdirSync(dest).sort(), [base + " - תמליל.txt", base + ".md"].sort());
+  assert.match(emailHtml({ title: "a<b", summary: "x\ny" }, { when: "w" }), /dir="rtl"[\s\S]*a&lt;b[\s\S]*x<br>y/);
+  assert.strictEqual(safeName(""), "סיכום פגישה");
+});

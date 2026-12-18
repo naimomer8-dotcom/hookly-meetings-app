@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld("api", {
   downloadModel: () => ipcRenderer.invoke("model:download"),
   onModelProgress: (fn) => ipcRenderer.on("model:progress", (_e, p) => fn(p)),
   openFolder: () => ipcRenderer.invoke("folder:open"),
+  pickFolder: () => ipcRenderer.invoke("folder:pick"),
+  testMail: (c) => ipcRenderer.invoke("mail:test", c),
   // hidden recorder window
   onRec: (fn) => ipcRenderer.on("rec:cmd", (_e, cmd) => fn(cmd)),
   chunk: (track, buf) => ipcRenderer.send("rec:chunk", track, buf),

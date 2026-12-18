@@ -3,9 +3,10 @@ const fs = require("fs");
 const path = require("path");
 const { app, safeStorage } = require("electron");
 
-const SECRET = ["aiKey", "tgToken", "hooklyKey"];
+const SECRET = ["aiKey", "tgToken", "hooklyKey", "mailPass"];
 const DEFAULTS = { provider: "anthropic", aiKey: "", model: "", tgToken: "", tgChat: null, tgBot: "", hooklyKey: "", hooklyName: "",
-  auto: true, keepAudio: false, me: "אני", folder: "" };
+  auto: true, keepAudio: false, me: "אני", folder: "",
+  mailUser: "", mailPass: "", mailTo: "", mailHost: "", driveDir: "", fileTranscript: false };
 
 const file = () => path.join(app.getPath("userData"), "config.json");
 
