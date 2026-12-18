@@ -41,7 +41,10 @@ jobs:
         with:
           name: hookly-meetings-windows
           path: dist/*.exe
-      - if: startsWith(github.ref, 'refs/tags/v')
+      # every build of main replaces the "latest" release, so there is always one fixed place to download from
+      - if: github.ref == 'refs/heads/main'
         shell: bash
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "$GITHUB_REF_NAME" dist/*.exe --title "Hookly Meetings $GITHUB_REF_NAME" --notes "Windows installer"
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest dist/*.exe --target "$GITHUB_SHA" --title "Hookly Meetings (latest)" --notes "Windows installer, built from $GITHUB_SHA"
