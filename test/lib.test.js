@@ -91,3 +91,16 @@ test("filing: copy to folder and email html", () => {
   assert.match(emailHtml({ title: "a<b", summary: "x\ny" }, { when: "w" }), /dir="rtl"[\s\S]*a&lt;b[\s\S]*x<br>y/);
   assert.strictEqual(safeName(""), "סיכום פגישה");
 });
+
+test("archive: list skips skipped, get stays inside the root", () => {
+  const fs = require("fs"), os = require("os"), path = require("path");
+  const { list, get } = require("../src/lib/archive");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hm-"));
+  const mk = (n, meta, s) => { fs.mkdirSync(path.join(root, n)); fs.writeFileSync(path.join(root, n, "meta.json"), JSON.stringify(meta)); if (s) fs.writeFileSync(path.join(root, n, "summary.json"), JSON.stringify(s)); };
+  mk("a", { status: "done", started_at: "2026-12-01T10:00:00Z", duration_s: 1800 }, { title: "T", tasks: [{ what: "x" }] });
+  mk("b", { status: "skipped" });
+  mk("c", { status: "failed", error: "e", started_at: "2026-12-02T10:00:00Z" });
+  assert.deepStrictEqual(list(root).map((m) => [m.id, m.status, m.minutes, m.open]), [["c", "failed", 0, 0], ["a", "done", 30, 1]]);
+  assert.strictEqual(get(root, "a").summary.title, "T");
+  assert.strictEqual(get(root, "../../etc"), null);
+});

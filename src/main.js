@@ -13,10 +13,11 @@ const telegram = require("./lib/telegram");
 const hookly = require("./lib/hookly");
 const pipeline = require("./lib/pipeline");
 const file = require("./lib/file");
+const archive = require("./lib/archive");
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
-let cfg, tray, settingsWin, recWin;
+let cfg, tray, settingsWin, recWin, dashWin;
 let rec = null;            // { dir, started, app, topic, auto, writers, sysOk, blocker }
 let queue = Promise.resolve(), busy = 0, downloading = null;
 let seen = 0, missed = 0;  // detection debounce
@@ -143,11 +144,20 @@ function refreshTray() {
     rec ? { label: "עצור הקלטה וסכם", click: stopRecording } : { label: "התחל להקליט עכשיו", enabled: !!ready(), click: () => startRecording("manual", null, false) },
     { label: "הקלטה אוטומטית בפגישות", type: "checkbox", checked: !!cfg.auto, click: (i) => { cfg.auto = i.checked; config.save(cfg); } },
     { label: "נסה שוב סיכומים שנכשלו", click: () => pipeline.pending(cfg.folder, true).forEach(enqueue) },
+    { label: "הפגישות שלי", click: openDashboard },
     { label: "פתח את תיקיית הסיכומים", click: () => { fs.mkdirSync(cfg.folder, { recursive: true }); shell.openPath(cfg.folder); } },
     { label: "הגדרות", click: openSettings },
     { type: "separator" },
     { label: "יציאה", click: () => { if (rec) stopRecording(); setTimeout(() => app.exit(0), rec ? 1500 : 0); } },
   ]));
+}
+
+function openDashboard() {
+  if (dashWin) return dashWin.focus();
+  dashWin = new BrowserWindow({ width: 1100, height: 760, title: "הפגישות שלי", autoHideMenuBar: true, backgroundColor: "#14110f",
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true } });
+  dashWin.loadFile(ui("dashboard.html"));
+  dashWin.on("closed", () => { dashWin = null; });
 }
 
 function openSettings() {
@@ -180,6 +190,11 @@ ipcMain.handle("tg:test", safe(async (_e, token, chat) => { await telegram.send(
 ipcMain.handle("hookly:check", safe((_e, key) => hookly.check(key)));
 ipcMain.handle("model:status", () => ({ whisper: !!setup.whisperBin(), model: setup.modelReady(), downloading: !!downloading }));
 ipcMain.handle("model:download", safe(async () => { await ensureModel(); return {}; }));
+ipcMain.handle("meetings:list", () => archive.list(cfg.folder));
+ipcMain.handle("meetings:get", (_e, id) => archive.get(cfg.folder, id));
+ipcMain.handle("meetings:ask", safe(async (_e, q) => ({ answer: await ask.answer({ root: cfg.folder, question: String(q), complete, ai: { provider: cfg.provider, key: cfg.aiKey, model: cfg.model } }) })));
+ipcMain.handle("meetings:retry", (_e, id) => { const m = archive.get(cfg.folder, id); if (m && m.meta.status === "failed") enqueue(m.dir); });
+ipcMain.handle("meetings:open", (_e, id) => { const m = archive.get(cfg.folder, id); if (m) shell.openPath(m.dir); });
 ipcMain.handle("folder:pick", async () => {
   const r = await dialog.showOpenDialog(settingsWin, { title: "תיקייה לסיכומים (למשל בתוך Google Drive)", properties: ["openDirectory", "createDirectory"] });
   return r.canceled ? null : r.filePaths[0];
@@ -205,8 +220,10 @@ app.whenReady().then(() => {
   recWin.loadFile(ui("recorder.html"));
 
   tray = new Tray(nativeImage.createFromPath(ui("tray.png")).resize({ width: 16, height: 16 }));
+  tray.on("double-click", openDashboard);
   refreshTray();
-  if (!ready() || !setup.modelReady()) openSettings();
+  if (process.env.HOOKLY_OPEN === "dashboard") openDashboard();
+  else if (!ready() || !setup.modelReady()) openSettings();
   if (setup.whisperBin() && !setup.modelReady()) ensureModel().catch(() => null);
 
   pipeline.pending(cfg.folder).forEach(enqueue);
@@ -214,5 +231,5 @@ app.whenReady().then(() => {
   pollBot();
 });
 
-app.on("second-instance", openSettings);
+app.on("second-instance", () => (ready() ? openDashboard() : openSettings()));
 app.on("window-all-closed", (e) => e.preventDefault?.());

@@ -1,7 +1,7 @@
 {
   "name": "hookly-meetings",
   "productName": "Hookly Meetings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Records meetings on this computer, transcribes them locally and sends a summary to your own Telegram bot",
   "main": "src/main.js",
   "author": "Hookly",

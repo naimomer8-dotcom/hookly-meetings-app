@@ -15,6 +15,12 @@ contextBridge.exposeInMainWorld("api", {
   openFolder: () => ipcRenderer.invoke("folder:open"),
   pickFolder: () => ipcRenderer.invoke("folder:pick"),
   testMail: (c) => ipcRenderer.invoke("mail:test", c),
+  // dashboard window
+  meetings: () => ipcRenderer.invoke("meetings:list"),
+  meeting: (id) => ipcRenderer.invoke("meetings:get", id),
+  askMeetings: (q) => ipcRenderer.invoke("meetings:ask", q),
+  retryMeeting: (id) => ipcRenderer.invoke("meetings:retry", id),
+  openMeeting: (id) => ipcRenderer.invoke("meetings:open", id),
   // hidden recorder window
   onRec: (fn) => ipcRenderer.on("rec:cmd", (_e, cmd) => fn(cmd)),
   chunk: (track, buf) => ipcRenderer.send("rec:chunk", track, buf),

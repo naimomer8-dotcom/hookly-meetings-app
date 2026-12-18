@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>הפגישות שלי · Hookly Meetings</title>
+<style>
+  :root { --bg:#14110f; --card:#1d1916; --line:#2e2823; --txt:#f3ece4; --mute:#a3968a; --gold:#e8b04a; --ember:#e2643b; --ok:#6fcf8f; --bad:#ef6b5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 Heebo,"Segoe UI",Arial,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; }
+  h1 { margin:0; font-size:20px; background:linear-gradient(90deg,var(--gold),var(--ember)); -webkit-background-clip:text; color:transparent; white-space:nowrap; }
+  input { flex:1; min-height:44px; background:#0f0d0b; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font:inherit; }
+  button { min-height:44px; border:0; border-radius:10px; padding:0 16px; font:inherit; font-weight:600; cursor:pointer; background:#2b241f; color:var(--txt); }
+  button.main { background:linear-gradient(90deg,var(--gold),var(--ember)); color:#1a1410; }
+  main { flex:1; display:flex; min-height:0; }
+  #list { width:340px; border-inline-end:1px solid var(--line); overflow:auto; }
+  .item { padding:12px 16px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .item:hover, .item.on { background:var(--card); }
+  .item b { display:block; }
+  .meta { color:var(--mute); font-size:13px; }
+  .tag { font-size:12px; padding:1px 8px; border-radius:99px; background:#2b241f; margin-inline-start:6px; }
+  .tag.failed { color:var(--bad); } .tag.processing, .tag.recorded, .tag.recording { color:var(--gold); }
+  #view { flex:1; overflow:auto; padding:20px 26px; }
+  h2 { margin:0 0 4px; font-size:20px; } h3 { margin:20px 0 6px; font-size:15px; color:var(--gold); }
+  ul { margin:0; padding-inline-start:20px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; white-space:pre-wrap; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .empty { color:var(--mute); padding:30px; text-align:center; }
+  #answer { margin-top:10px; }
+  ::-webkit-scrollbar { width:10px; } ::-webkit-scrollbar-thumb { background:#2e2823; border-radius:6px; } ::-webkit-scrollbar-track { background:transparent; }
+  pre { white-space:pre-wrap; font:13px/1.6 inherit; color:#d9cfc4; }
+</style></head>
+<body>
+  <header><h1>הפגישות שלי</h1><input id="q" placeholder="חיפוש בכותרות ובסיכומים"><button id="refresh">רענן</button></header>
+  <main>
+    <div id="list"></div>
+    <div id="view">
+      <h2>שאל את הפגישות</h2>
+      <p class="meta">שאלה חופשית על כל מה שהוקלט. למשל: מה סיכמנו עם דנה? אילו משימות פתוחות יש לי מהשבוע?</p>
+      <div class="row"><input id="ask" placeholder="מה רצית לדעת?"><button class="main" id="askBtn">שאל</button></div>
+      <div id="answer"></div>
+    </div>
+  </main>
+  <script src="dashboard.js"></script>
+</body></html>
