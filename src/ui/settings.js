@@ -10,7 +10,7 @@ function fillModels(list, pick) {
 
 async function refreshModel() {
   const s = await window.api.modelStatus();
-  if (!s.whisper) say("mdSt", "מנוע התמלול (whisper) לא נמצא. " + (window.api.platform === "darwin" ? "במק: brew install whisper-cpp" : "התקן מחדש את האפליקציה."), false);
+  if (!s.whisper) say("mdSt", "מנוע התמלול (whisper) לא נמצא. " + "התקן מחדש את האפליקציה.", false);
   else if (s.downloading) say("mdSt", "מוריד את מודל העברית...");
   else if (!s.model) { say("mdSt", "חסר מודל העברית. בלי זה אין תמלול.", false); $("mdDl").hidden = false; }
   else { say("mdSt", "מוכן ✓", true); $("mdDl").hidden = true; $("mdProg").hidden = true; }
@@ -46,6 +46,20 @@ $("tgTest").onclick = async () => {
   const r = await window.api.testTelegram($("tgToken").value.trim(), cfg.tgChat.id);
   say("tgSt", r.error || "נשלחה הודעת בדיקה ✓", !r.error);
 };
+if (window.api.platform === "darwin") $("macPerm").hidden = false;
+$("permCheck").onclick = async () => {
+  if (!(await window.api.macMic())) { window.api.macPrivacy("mic"); return say("permSt", "חסרה הרשאת מיקרופון. הדלק את Hookly Meetings ברשימה שנפתחה ובדוק שוב.", false); }
+  let ok = false;
+  try {
+    const d = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+    ok = d.getAudioTracks().some((t) => t.readyState === "live");
+    d.getTracks().forEach((t) => t.stop());
+  } catch {}
+  if (ok) return say("permSt", "מיקרופון וסאונד המחשב מאושרים ✓", true);
+  window.api.macPrivacy("screen");
+  say("permSt", "חסרה הרשאה לסאונד המחשב. הדלק את Hookly Meetings ברשימות שנפתחו (מסך וסאונד), ואז לחץ \"הפעל מחדש\" ובדוק שוב.", false);
+};
+$("macRestart").onclick = () => window.api.macRestart();
 const mailFields = () => ({ mailUser: $("mailUser").value.trim(), mailPass: $("mailPass").value.replace(/\s+/g, ""), mailTo: $("mailTo").value.trim() });
 $("mailTest").onclick = async () => {
   say("mailSt", "שולח...");

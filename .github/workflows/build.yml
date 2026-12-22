@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
+      - run: node --test --test-name-pattern="Windows" test/lib.test.js
       - name: whisper.cpp for Windows (latest release)
         shell: bash
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -42,10 +43,54 @@ jobs:
         with:
           name: hookly-meetings-windows
           path: dist/*.exe
-      # every build of main replaces the "latest" release, so there is always one fixed place to download from
-      - if: github.ref == 'refs/heads/main'
-        shell: bash
+  mac:
+    needs: test
+    runs-on: macos-15-intel  # builds for both chips; the arm64 machines were out of capacity on 2026-12-22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      # whisper.cpp publishes no Mac command line build: build one static file that runs on Apple Silicon and Intel
+      - name: whisper.cpp for Mac
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          tag=$(gh api repos/ggml-org/whisper.cpp/releases/latest --jq .tag_name); echo "whisper: $tag"
+          git clone -q --depth 1 -b "$tag" https://github.com/ggml-org/whisper.cpp tmp/w
+          for a in arm64 x86_64; do
+            cmake -S tmp/w -B "tmp/$a" -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=$a -DCMAKE_SYSTEM_NAME=Darwin -DCMAKE_SYSTEM_PROCESSOR=$a -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3 \
+              -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_METAL_EMBED_LIBRARY=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF > /dev/null
+            cmake --build "tmp/$a" --target whisper-cli -j 4 > /dev/null
+          done
+          mkdir -p vendor/whisper
+          lipo -create tmp/arm64/bin/whisper-cli tmp/x86_64/bin/whisper-cli -output vendor/whisper/whisper-cli
+      - run: npx electron-builder --mac dmg --universal --publish never
+        env: { CSC_FOR_PULL_REQUEST: "true" }  # ad-hoc signature, no certificate or secret involved; Apple Silicon refuses unsigned apps
+      - name: check the packaged app
+        run: |
+          app="dist/mac-universal/Hookly Meetings.app"; cli="$app/Contents/Resources/vendor/whisper/whisper-cli"
+          codesign --verify --deep --strict "$app"
+          lipo "$cli" -verify_arch arm64 x86_64
+          lipo "$app/Contents/MacOS/Hookly Meetings" -verify_arch arm64 x86_64
+          if otool -L "$cli" | grep -E '@rpath|/opt/|/usr/local'; then exit 1; fi  # must run without Homebrew
+          curl -fsSL -o tmp/tiny.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin
+          "$cli" -ng -m tmp/tiny.bin -f tmp/w/samples/jfk.wav -np | tee tmp/out.txt
+          grep -qi country tmp/out.txt
+          "$app/Contents/MacOS/Hookly Meetings" > tmp/app.log 2>&1 & pid=$!
+          sleep 10; kill -0 $pid; kill $pid; cat tmp/app.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hookly-meetings-mac
+          path: dist/*.dmg
+  # every build of main replaces the "latest" release, so there is always one fixed place to download from
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: |
           gh release delete latest -y --cleanup-tag || true
-          gh release create latest dist/*.exe --target "$GITHUB_SHA" --title "Hookly Meetings (latest)" --notes "Windows installer, built from $GITHUB_SHA"
+          gh release create latest dist/* --target "$GITHUB_SHA" --title "Hookly Meetings (latest)" --notes "Windows and Mac installers, built from $GITHUB_SHA"
