@@ -64,6 +64,7 @@ jobs:
           mkdir -p vendor/whisper
           lipo -create tmp/arm64/bin/whisper-cli tmp/x86_64/bin/whisper-cli -output vendor/whisper/whisper-cli
       - run: npx electron-builder --mac dmg --universal --publish never
+        env: { CSC_FOR_PULL_REQUEST: "true" }  # ad-hoc signature, no certificate or secret involved; Apple Silicon refuses unsigned apps
       - name: check the packaged app
         run: |
           app="dist/mac-universal/Hookly Meetings.app"; cli="$app/Contents/Resources/vendor/whisper/whisper-cli"
