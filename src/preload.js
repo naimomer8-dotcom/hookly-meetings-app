@@ -8,7 +8,6 @@ contextBridge.exposeInMainWorld("api", {
   models: (provider, key) => ipcRenderer.invoke("ai:models", provider, key),
   pair: (token) => ipcRenderer.invoke("tg:pair", token),
   testTelegram: (token, chat) => ipcRenderer.invoke("tg:test", token, chat),
-  checkHookly: (key) => ipcRenderer.invoke("hookly:check", key),
   modelStatus: () => ipcRenderer.invoke("model:status"),
   downloadModel: () => ipcRenderer.invoke("model:download"),
   onModelProgress: (fn) => ipcRenderer.on("model:progress", (_e, p) => fn(p)),

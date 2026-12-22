@@ -19,7 +19,6 @@
   .st { font-size:13px; margin-top:6px; min-height:18px; }
   .ok { color:var(--ok); } .bad { color:var(--bad); }
   .note { font-size:13px; color:var(--mute); margin-top:8px; }
-  .share { border-color:#5a4422; background:#211b14; }
   .check { display:flex; gap:10px; align-items:center; margin-top:10px; min-height:44px; color:var(--txt); font-size:15px; }
   .check input { width:20px; height:20px; }
   progress { width:100%; height:10px; }
@@ -38,7 +37,7 @@
     <label>מודל</label>
     <select id="model"></select>
     <div class="st" id="aiSt"></div>
-    <p class="note">הסיכום רץ על המפתח שלך, ישירות מול הספק. התמלול עצמו נעשה במחשב הזה ולא עולה לשום מקום.</p>
+    <p class="note">ההקלטה והתמלול נעשים במחשב הזה. התמליל נשלח רק לספק ה-AI שבחרת, על המפתח שלך, כדי לכתוב את הסיכום. אין שרת באמצע, ואף אחד אחר לא מקבל עותק.</p>
   </section>
 
   <section>
@@ -49,16 +48,8 @@
     <div class="st" id="tgSt"></div>
   </section>
 
-  <section class="share">
-    <h2>3. חיבור ל-Hookly</h2>
-    <label>מפתח התקנה (מ-Hookly)</label>
-    <div class="row"><input id="hooklyKey" type="password" autocomplete="off"><button id="hooklyCheck">בדוק</button></div>
-    <div class="st" id="hkSt"></div>
-    <p class="note"><b>מה משותף עם Hookly:</b> כשאתה נכנס לפגישה, Hookly מקבלת את שם האפליקציה ונושא הפגישה. בסוף הפגישה היא מקבלת את הסיכום. ההקלטה והתמליל המלא לא יוצאים מהמחשב הזה.</p>
-  </section>
-
   <section>
-    <h2>4. הקלטה</h2>
+    <h2>3. הקלטה</h2>
     <label class="check"><input type="checkbox" id="auto"> להקליט אוטומטית כשנכנסים לזום, Meet או Teams</label>
     <label class="check"><input type="checkbox" id="keepAudio"> לשמור את קובצי האודיו אחרי הסיכום</label>
     <label>איך לקרוא לך בתמליל</label>
@@ -67,7 +58,7 @@
   </section>
 
   <section>
-    <h2>5. תיוק הסיכומים (לא חובה)</h2>
+    <h2>4. תיוק הסיכומים (לא חובה)</h2>
     <p class="note">מייל: כתובת Gmail וסיסמת אפליקציה (בחשבון גוגל: אבטחה ← אימות דו-שלבי ← סיסמאות לאפליקציות). לא הסיסמה הרגילה.</p>
     <label>כתובת המייל ששולחת</label><input id="mailUser" type="text">
     <label>סיסמת אפליקציה</label><input id="mailPass" type="password" autocomplete="off">
@@ -80,7 +71,7 @@
   </section>
 
   <section>
-    <h2>6. מנוע התמלול בעברית</h2>
+    <h2>5. מנוע התמלול בעברית</h2>
     <div class="st" id="mdSt"></div>
     <progress id="mdProg" max="100" value="0" hidden></progress>
     <button id="mdDl" hidden>הורד את מודל העברית (1.6GB)</button>

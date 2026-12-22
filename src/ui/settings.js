@@ -18,12 +18,11 @@ async function refreshModel() {
 
 (async () => {
   cfg = await window.api.get();
-  for (const k of ["provider", "aiKey", "tgToken", "hooklyKey", "me", "mailUser", "mailPass", "mailTo", "driveDir"]) $(k).value = cfg[k] || "";
+  for (const k of ["provider", "aiKey", "tgToken", "me", "mailUser", "mailPass", "mailTo", "driveDir"]) $(k).value = cfg[k] || "";
   $("auto").checked = !!cfg.auto; $("fileTranscript").checked = !!cfg.fileTranscript; $("keepAudio").checked = !!cfg.keepAudio;
   $("folder").textContent = cfg.folder;
   fillModels(cfg.model ? [cfg.model] : [], cfg.model);
   if (cfg.tgChat) say("tgSt", `מחובר ל-@${cfg.tgBot}, שולח ל${cfg.tgChat.name || "צ׳אט"} ✓`, true);
-  if (cfg.hooklyName) say("hkSt", `מחובר כ${cfg.hooklyName} ✓`, true);
   refreshModel();
 })();
 
@@ -47,11 +46,6 @@ $("tgTest").onclick = async () => {
   const r = await window.api.testTelegram($("tgToken").value.trim(), cfg.tgChat.id);
   say("tgSt", r.error || "נשלחה הודעת בדיקה ✓", !r.error);
 };
-$("hooklyCheck").onclick = async () => {
-  const r = await window.api.checkHookly($("hooklyKey").value.trim());
-  if (r.error) return say("hkSt", r.error, false);
-  cfg.hooklyName = r.name; say("hkSt", `מחובר כ${r.name} ✓`, true);
-};
 const mailFields = () => ({ mailUser: $("mailUser").value.trim(), mailPass: $("mailPass").value.replace(/\s+/g, ""), mailTo: $("mailTo").value.trim() });
 $("mailTest").onclick = async () => {
   say("mailSt", "שולח...");
@@ -66,7 +60,7 @@ window.api.onModelProgress((p) => { $("mdProg").hidden = false; $("mdProg").valu
 
 $("save").onclick = async () => {
   Object.assign(cfg, { provider: $("provider").value, aiKey: $("aiKey").value.trim(), model: $("model").value, tgToken: $("tgToken").value.trim(),
-    hooklyKey: $("hooklyKey").value.trim(), ...mailFields(), driveDir: $("driveDir").value, fileTranscript: $("fileTranscript").checked, auto: $("auto").checked, keepAudio: $("keepAudio").checked, me: $("me").value.trim() || "אני" });
+    ...mailFields(), driveDir: $("driveDir").value, fileTranscript: $("fileTranscript").checked, auto: $("auto").checked, keepAudio: $("keepAudio").checked, me: $("me").value.trim() || "אני" });
   const r = await window.api.save(cfg);
   say("saveSt", r.missing.length ? "נשמר. חסר עדיין: " + r.missing.join(", ") : "נשמר ✓ הכל מוכן", !r.missing.length);
 };

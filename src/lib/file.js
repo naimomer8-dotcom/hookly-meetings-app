@@ -1,4 +1,4 @@
-// Filing a finished summary: by email (the client's own mailbox, SMTP with an app password)
+// Filing a finished summary: by email (the user's own mailbox, SMTP with an app password)
 // and/or as a file in a folder (e.g. a Google Drive for desktop folder, which syncs it to Drive).
 const fs = require("fs");
 const path = require("path");

@@ -1,5 +1,5 @@
 // Hookly Meetings: a tray app. It notices a Zoom / Meet / Teams call, records the mic and the computer's sound,
-// then transcribes, summarizes and sends the summary to the client's own Telegram bot.
+// then transcribes, summarizes and sends the summary to the user's own Telegram bot.
 const { dialog, app, BrowserWindow, Tray, Menu, ipcMain, session, desktopCapturer, Notification, shell, nativeImage, powerSaveBlocker } = require("electron");
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,6 @@ const { detect } = require("./lib/detect");
 const { PROVIDERS, pickModel, complete } = require("./lib/summarize");
 const ask = require("./lib/ask");
 const telegram = require("./lib/telegram");
-const hookly = require("./lib/hookly");
 const pipeline = require("./lib/pipeline");
 const file = require("./lib/file");
 const archive = require("./lib/archive");
@@ -39,8 +38,6 @@ async function startRecording(appName, topic, auto) {
   pipeline.writeMeta(dir, { status: "recording", app: appName, topic, started_at: started.toISOString() });
   recWin.webContents.send("rec:cmd", "start");
   refreshTray();
-  if (cfg.hooklyKey) hookly.start(cfg.hooklyKey, { app: appName, topic, started_at: started.toISOString() })
-    .then((r) => { const m = pipeline.readMeta(dir); if (m && r.run_id) pipeline.writeMeta(dir, { ...m, run_id: r.run_id }); }).catch(() => null);
 }
 
 function stopRecording() {
@@ -103,12 +100,12 @@ async function tick() {
   } else seen = 0;
 }
 
-// ---------- the client's bot: "ask your meetings" ----------
+// ---------- the user's bot: "ask your meetings" ----------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let pollOffset = 0;
 async function pollBot() {
   for (;;) {
-    // paused while settings are open, so pairing still sees the client's first message
+    // paused while settings are open, so pairing still sees the user's first message
     if (!cfg.tgToken || !cfg.tgChat || !cfg.aiKey || !cfg.model || settingsWin) { await sleep(5000); continue; }
     let ups;
     try { ups = await telegram.call(cfg.tgToken, "getUpdates", { offset: pollOffset, timeout: 50, allowed_updates: ["message"] }); }
@@ -187,7 +184,6 @@ ipcMain.handle("ai:models", safe(async (_e, provider, key) => {
 }));
 ipcMain.handle("tg:pair", safe((_e, token) => telegram.findChat(token)));
 ipcMain.handle("tg:test", safe(async (_e, token, chat) => { await telegram.send(token, chat, "✅ Hookly Meetings מחובר. כאן יגיעו סיכומי הפגישות שלך."); return {}; }));
-ipcMain.handle("hookly:check", safe((_e, key) => hookly.check(key)));
 ipcMain.handle("model:status", () => ({ whisper: !!setup.whisperBin(), model: setup.modelReady(), downloading: !!downloading }));
 ipcMain.handle("model:download", safe(async () => { await ensureModel(); return {}; }));
 ipcMain.handle("meetings:list", () => archive.list(cfg.folder));
