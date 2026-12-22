@@ -1,4 +1,4 @@
-// The summary goes to the client's own Telegram bot, never through Hookly.
+// The summary goes straight to the user's own Telegram bot.
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 async function call(token, method, body) {
@@ -8,7 +8,7 @@ async function call(token, method, body) {
   return j.result;
 }
 
-// Pairing: the client sends any message to their bot, and the newest chat that wrote to it becomes the target.
+// Pairing: the user sends any message to their bot, and the newest chat that wrote to it becomes the target.
 async function findChat(token) {
   const me = await call(token, "getMe");
   const ups = await call(token, "getUpdates", { timeout: 0, allowed_updates: ["message"] });

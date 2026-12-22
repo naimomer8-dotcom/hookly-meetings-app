@@ -104,3 +104,41 @@ test("archive: list skips skipped, get stays inside the root", () => {
   assert.strictEqual(get(root, "a").summary.title, "T");
   assert.strictEqual(get(root, "../../etc"), null);
 });
+
+test("privacy: a full run talks only to the user's AI provider and the user's own bot", async (t) => {
+  const fs = require("fs"), os = require("os"), path = require("path");
+  const { processMeeting, readMeta } = require("../src/lib/pipeline");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hm-"));
+  const whisper = path.join(dir, "whisper");
+  fs.writeFileSync(whisper, `#!/usr/bin/env node
+const seg = (t, i) => ({ text: t, offsets: { from: i * 9000, to: i * 9000 + 900 } });
+require("fs").writeFileSync(process.argv[process.argv.indexOf("-of") + 1] + ".json", JSON.stringify({ transcription: ["בוקר טוב", "דיברנו על תקציב", "נמשיך מחר"].map(seg) }));`, { mode: 0o755 });
+  const calls = [];
+  let aiOk = true;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    calls.push(String(url));
+    if (!String(url).includes("anthropic")) return Response.json({ ok: true, result: {} });
+    return aiOk ? Response.json({ content: [{ text: '{"title":"T","summary":"S"}' }] }) : Response.json({}, { status: 500 });
+  });
+  // hooklyKey: what an old config could still hold
+  const cfg = { provider: "anthropic", aiKey: "k", model: "m", tgToken: "TOK", tgChat: { id: 1 }, hooklyKey: "old" };
+  const run = () => {
+    fs.writeFileSync(path.join(dir, "mic.wav"), "");
+    fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ status: "recorded", started_at: "2026-12-01T10:00:00Z", duration_s: 600 }));
+    return processMeeting(dir, { cfg, whisper, model: "x" });
+  };
+  await run();
+  assert.strictEqual(readMeta(dir).status, "done");
+  aiOk = false;
+  await assert.rejects(run());
+  assert.deepStrictEqual([...new Set(calls)].sort(), ["https://api.anthropic.com/v1/messages", "https://api.telegram.org/botTOK/sendMessage"]);
+});
+
+test("privacy: no other address appears anywhere in the app's code", () => {
+  const fs = require("fs"), path = require("path");
+  const src = path.join(__dirname, "..", "src");
+  const hosts = new Set();
+  for (const f of fs.readdirSync(src, { recursive: true })) if (/\.(js|html)$/.test(f))
+    for (const m of fs.readFileSync(path.join(src, f), "utf8").matchAll(/\b(?:https?|wss?):\/\/([^/"'`\s]+)/g)) hosts.add(m[1]);
+  assert.deepStrictEqual([...hosts].sort(), ["api.anthropic.com", "api.openai.com", "api.telegram.org", "generativelanguage.googleapis.com", "huggingface.co"]);
+});

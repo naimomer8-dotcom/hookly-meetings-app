@@ -3,8 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const { app, safeStorage } = require("electron");
 
-const SECRET = ["aiKey", "tgToken", "hooklyKey", "mailPass"];
-const DEFAULTS = { provider: "anthropic", aiKey: "", model: "", tgToken: "", tgChat: null, tgBot: "", hooklyKey: "", hooklyName: "",
+const SECRET = ["aiKey", "tgToken", "mailPass"];
+const DEFAULTS = { provider: "anthropic", aiKey: "", model: "", tgToken: "", tgChat: null, tgBot: "",
   auto: true, keepAudio: false, me: "אני", folder: "",
   mailUser: "", mailPass: "", mailTo: "", mailHost: "", driveDir: "", fileTranscript: false };
 
@@ -14,6 +14,7 @@ function load() {
   let raw = {};
   try { raw = JSON.parse(fs.readFileSync(file(), "utf8")); } catch {}
   const c = { ...DEFAULTS, ...raw };
+  delete c.hooklyKey; delete c.hooklyName;  // left over from versions before 0.3.0, gone on the next save
   for (const k of SECRET) if (raw[k] && safeStorage.isEncryptionAvailable()) {
     try { c[k] = safeStorage.decryptString(Buffer.from(raw[k], "base64")); } catch { c[k] = ""; }
   }

@@ -1,9 +1,9 @@
-// "Ask your meetings": the client asks their own bot about past meetings, and gets an answer from the local
-// archive (summaries + transcripts on this computer) through their own AI key. Nothing goes to Hookly.
+// "Ask your meetings": the user asks their own bot about past meetings, and gets an answer from the local
+// archive (summaries + transcripts on this computer) through their own AI key.
 const fs = require("fs");
 const path = require("path");
 
-const SYSTEM = `אתה העוזר של בעל עסק, ויש לך את הארכיון של הפגישות שלו. ענה בעברית, קצר וחד, רק על סמך הארכיון.
+const SYSTEM = `אתה העוזר האישי של המשתמש, ויש לך את הארכיון של הפגישות שלו. ענה בעברית, קצר וחד, רק על סמך הארכיון.
 בכל עובדה ציין מאיזו פגישה (תאריך וכותרת). אם התשובה לא בארכיון, תגיד שלא מצאת, בלי לנחש.
 כשמבקשים משימות פתוחות, החזר רשימה עם מי ועד מתי.`;
 

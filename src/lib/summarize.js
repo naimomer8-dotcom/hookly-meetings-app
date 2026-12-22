@@ -1,4 +1,4 @@
-// The summary runs with the client's own AI key and model: Claude, Gemini or OpenAI. No Hookly key is involved.
+// The summary runs with the user's own AI key and model: Claude, Gemini or OpenAI.
 const { parseSummary } = require("./prompt");
 
 async function post(url, headers, body) {
