@@ -1,6 +1,6 @@
 // Hookly Meetings: a tray app. It notices a Zoom / Meet / Teams call, records the mic and the computer's sound,
 // then transcribes, summarizes and sends the summary to the user's own Telegram bot.
-const { dialog, app, BrowserWindow, Tray, Menu, ipcMain, session, desktopCapturer, Notification, shell, nativeImage, powerSaveBlocker } = require("electron");
+const { dialog, app, BrowserWindow, systemPreferences, Tray, Menu, ipcMain, session, desktopCapturer, Notification, shell, nativeImage, powerSaveBlocker } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const config = require("./lib/config");
@@ -49,7 +49,7 @@ ipcMain.on("rec:started", (_e, { sys }) => {
   if (!rec) return;
   rec.sysOk = sys;
   if (sys) rec.writers.sys = wav.writer(path.join(rec.dir, "sys.wav"));
-  if (!sys && process.platform === "win32") notify("מקליט רק את המיקרופון", "לא הצלחתי לתפוס את הסאונד של המחשב");
+  if (!sys) notify("מקליט רק את המיקרופון", "לא הצלחתי לתפוס את הסאונד של המחשב" + (process.platform === "darwin" ? ". בדוק את ההרשאות בהגדרות" : ""));
 });
 ipcMain.on("rec:chunk", (_e, track, buf) => { if (rec && rec.writers[track]) rec.writers[track].write(new Float32Array(buf)); });
 ipcMain.on("rec:error", (_e, msg) => { notify("ההקלטה לא התחילה", msg); if (rec) finish(true); });
@@ -91,7 +91,7 @@ function enqueue(dir) {
 // ---------- detection ----------
 async function tick() {
   if (!cfg.auto || !ready()) return;
-  const found = await detect().catch(() => null);
+  const found = await detect(rec?.app).catch(() => null);
   if (found) {
     missed = 0;
     if (!rec && ++seen >= 2) startRecording(found.app, found.topic, true);
@@ -150,6 +150,7 @@ function refreshTray() {
 }
 
 function openDashboard() {
+  if (process.platform === "darwin") app.focus({ steal: true });  // no dock icon: windows would open behind other apps
   if (dashWin) return dashWin.focus();
   dashWin = new BrowserWindow({ width: 1100, height: 760, title: "הפגישות שלי", autoHideMenuBar: true, backgroundColor: "#14110f",
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true } });
@@ -158,6 +159,7 @@ function openDashboard() {
 }
 
 function openSettings() {
+  if (process.platform === "darwin") app.focus({ steal: true });
   if (settingsWin) return settingsWin.focus();
   settingsWin = new BrowserWindow({ width: 620, height: 820, title: "Hookly Meetings", autoHideMenuBar: true, backgroundColor: "#14110f",
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true } });
@@ -184,6 +186,9 @@ ipcMain.handle("ai:models", safe(async (_e, provider, key) => {
 }));
 ipcMain.handle("tg:pair", safe((_e, token) => telegram.findChat(token)));
 ipcMain.handle("tg:test", safe(async (_e, token, chat) => { await telegram.send(token, chat, "✅ Hookly Meetings מחובר. כאן יגיעו סיכומי הפגישות שלך."); return {}; }));
+ipcMain.handle("mac:mic", () => systemPreferences.askForMediaAccess("microphone"));
+ipcMain.handle("mac:privacy", (_e, pane) => shell.openExternal("x-apple.systempreferences:com.apple.preference.security?" + (pane === "mic" ? "Privacy_Microphone" : "Privacy_ScreenCapture")));
+ipcMain.handle("mac:restart", () => { app.relaunch(); app.exit(0); });
 ipcMain.handle("model:status", () => ({ whisper: !!setup.whisperBin(), model: setup.modelReady(), downloading: !!downloading }));
 ipcMain.handle("model:download", safe(async () => { await ensureModel(); return {}; }));
 ipcMain.handle("meetings:list", () => archive.list(cfg.folder));
@@ -227,5 +232,7 @@ app.whenReady().then(() => {
   pollBot();
 });
 
-app.on("second-instance", () => (ready() ? openDashboard() : openSettings()));
+const reopen = () => (ready() ? openDashboard() : openSettings());
+app.on("second-instance", reopen);
+app.on("activate", () => cfg && reopen());  // Mac: opened again from Applications
 app.on("window-all-closed", (e) => e.preventDefault?.());

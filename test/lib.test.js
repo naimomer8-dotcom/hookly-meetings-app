@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { cleanSegments, merge, similar } = require("../src/lib/transcribe");
 const { transcriptText, parseSummary } = require("../src/lib/prompt");
-const { fromWindows, parseCsvLine } = require("../src/lib/detect");
+const { fromWindows, fromMac, parseCsvLine } = require("../src/lib/detect");
 const { format, chunks } = require("../src/lib/telegram");
 const { header, toPcm16 } = require("../src/lib/wav");
 const { pickModel } = require("../src/lib/summarize");
@@ -35,6 +35,17 @@ test("detection: zoom, meet, teams, nothing", () => {
   assert.deepStrictEqual(fromWindows([{ image: "ms-teams.exe", title: "Meeting with Dana | Microsoft Teams" }]), { app: "teams", topic: "Dana" });
   assert.strictEqual(fromWindows([{ image: "chrome.exe", title: "Google Meet - Google Chrome" }, { image: "ms-teams.exe", title: "Chat | Microsoft Teams" }]), null);
   assert.deepStrictEqual(parseCsvLine('"a","b, c","d ""q"""'), ["a", "b, c", 'd "q"']);
+});
+
+test("detection on a Mac: titles, Teams call, a Meet call that left the screen", () => {
+  const mac = (o) => fromMac({ ps: "", assertions: "", titles: [], ...o });
+  const webrtc = 'pid 1(Google Chrome): NoIdleSleepAssertion named: "WebRTC has active PeerConnections"';
+  assert.strictEqual(mac({ ps: "/x/zoom.us.app/Contents/Frameworks/cpthost.app/Contents/MacOS/CptHost" }).app, "zoom");
+  assert.deepStrictEqual(mac({ titles: ["Finder", "Meet - סטטוס שבועי - Google Chrome"] }), { app: "meet", topic: "סטטוס שבועי" });
+  assert.strictEqual(mac({ assertions: 'named: "Microsoft Teams Call in progress"' }).app, "teams");
+  assert.strictEqual(mac({ assertions: webrtc }), null);
+  assert.strictEqual(mac({ assertions: webrtc, current: "meet" }).app, "meet");
+  assert.strictEqual(mac({ titles: ["Chat | Microsoft Teams"], current: "meet" }), null);
 });
 
 test("telegram: escapes, formats tasks, splits long text", () => {

@@ -15,11 +15,12 @@ async function start() {
   const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
   await tap(mic, "mic");
   let sys = false;
-  if (window.api.platform === "win32") {
+  if (window.api.platform !== "linux") {
     try {
       const d = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
       d.getVideoTracks().forEach((t) => t.stop());
-      if (d.getAudioTracks().length) { await tap(new MediaStream(d.getAudioTracks()), "sys"); sys = true; }
+      // without permission a Mac still returns a track, already ended
+      if (d.getAudioTracks().some((t) => t.readyState === "live")) { await tap(new MediaStream(d.getAudioTracks()), "sys"); sys = true; }
     } catch {}
   }
   window.api.recStarted({ sys });
