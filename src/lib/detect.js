@@ -34,6 +34,20 @@ function fromWindows(rows) {
   return null;
 }
 
+// A window title shows only the active tab, so a running Meet recording goes on for as long as a browser uses the mic.
+// Windows keeps that in the registry: LastUsedTimeStop is 0 while an app is using it.
+const MIC = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone";
+const BROWSER = /(chrome|msedge|brave|vivaldi|opera|firefox|arc)\.exe$|TheBrowserCompany\.Arc/i;
+function browserOnMic(reg) {
+  let key = "";
+  for (const line of reg.split(/\r?\n/)) {
+    if (/^HKEY/.test(line)) key = line.trim();
+    else if (/LastUsedTimeStop\s+REG_QWORD\s+0x0\s*$/.test(line) && BROWSER.test(key)) return true;
+  }
+  return false;
+}
+const micRegistry = () => sh("reg", ["query", MIC, "/s", "/v", "LastUsedTimeStop"]);
+
 // A Mac lists only the windows on screen, so a running Meet recording goes on for as long as the browser's call does.
 function fromMac({ ps, assertions, titles, current }) {
   const found = fromWindows([...(/CptHost/.test(ps) ? [{ image: "CptHost", title: "" }] : []), ...titles.map((title) => ({ image: "", title }))]);
@@ -55,7 +69,7 @@ async function detect(current) {
   if (process.platform === "win32") {
     const out = await sh("tasklist", ["/v", "/fo", "csv", "/nh"]);
     const rows = out.split(/\r?\n/).filter(Boolean).map(parseCsvLine).map((c) => ({ image: c[0] || "", title: c[8] || "" }));
-    return fromWindows(rows);
+    return fromWindows(rows) || (current === "meet" && browserOnMic(await micRegistry()) ? { app: "meet", topic: null } : null);
   }
   if (process.platform === "darwin") {
     const [ps, assertions, titles] = await Promise.all([sh("ps", ["-A", "-o", "comm="]), sh("pmset", ["-g", "assertions"]), macTitles()]);
@@ -64,4 +78,4 @@ async function detect(current) {
   return null;
 }
 
-module.exports = { detect, fromWindows, fromMac, parseCsvLine };
+module.exports = { detect, fromWindows, fromMac, browserOnMic, micRegistry, MIC, parseCsvLine };

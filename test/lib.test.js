@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { cleanSegments, merge, similar } = require("../src/lib/transcribe");
 const { transcriptText, parseSummary } = require("../src/lib/prompt");
-const { fromWindows, fromMac, parseCsvLine } = require("../src/lib/detect");
+const { detect, fromWindows, fromMac, browserOnMic, MIC, parseCsvLine } = require("../src/lib/detect");
 const { format, chunks } = require("../src/lib/telegram");
 const { header, toPcm16 } = require("../src/lib/wav");
 const { pickModel } = require("../src/lib/summarize");
@@ -46,6 +46,24 @@ test("detection on a Mac: titles, Teams call, a Meet call that left the screen",
   assert.strictEqual(mac({ assertions: webrtc }), null);
   assert.strictEqual(mac({ assertions: webrtc, current: "meet" }).app, "meet");
   assert.strictEqual(mac({ titles: ["Chat | Microsoft Teams"], current: "meet" }), null);
+});
+
+test("a browser using the mic, from the Windows registry", () => {
+  const reg = (app, v) => `\r\nHKEY_CURRENT_USER\\x\\microphone\\NonPackaged\\C:#Program Files#${app}\r\n    LastUsedTimeStop    REG_QWORD    ${v}\r\n`;
+  assert.ok(browserOnMic(reg("Zoom#Zoom.exe", "0x0") + reg("Google#Chrome#chrome.exe", "0x0")));
+  assert.ok(!browserOnMic(reg("Google#Chrome#chrome.exe", "0x1db0a") + reg("Hookly Meetings#Hookly Meetings.exe", "0x0")));
+  assert.ok(!browserOnMic(""));
+});
+
+test("on Windows: Meet goes on while the browser uses the mic, and ends after", { skip: process.platform !== "win32" }, async () => {
+  const { execFileSync } = require("child_process");
+  const key = MIC + "\\NonPackaged\\C:#hookly-test#chrome.exe";
+  const set = (v) => execFileSync("reg", ["add", key, "/v", "LastUsedTimeStop", "/t", "REG_QWORD", "/d", v, "/f"]);
+  try {
+    set("0"); assert.deepStrictEqual(await detect("meet"), { app: "meet", topic: null });
+    assert.strictEqual(await detect(), null);
+    set("133000000000000000"); assert.strictEqual(await detect("meet"), null);
+  } finally { execFileSync("reg", ["delete", key, "/f"]); }
 });
 
 test("telegram: escapes, formats tasks, splits long text", () => {
