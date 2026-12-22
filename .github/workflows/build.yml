@@ -45,7 +45,7 @@ jobs:
           path: dist/*.exe
   mac:
     needs: test
-    runs-on: macos-latest
+    runs-on: macos-15-intel  # builds for both chips; the arm64 machines were out of capacity on 2026-12-22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
