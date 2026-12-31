@@ -5,64 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מוצרי החדירה של Hookly</title>
 <meta name="claude:search" content="אוסף כלים חינמיים של Hookly לבעלי עסקים: מחשבון דליפת לידים, בנק הוקים, אבחון שיווק, בונה סוכן AI, מחשבון מחיר לליד, תסריט וטלפרומפטר, לוח לידים, מחולל הצעות מחיר ומוח עסקי. בוחרים כלי מהרשימה, ממלאים פרטים ומקבלים תוצאה מיד בדפדפן. עיצוב כהה בשחור, זהב וקרם, בעברית מימין לשמאל.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Rubik:wght@500;700;800&display=swap">
 <style>
 :root{
-  /* layout: one dark column, max 860px; each tool = inputs on top, one big gold answer below */
-  --ink:#0b0b0a; --panel:#161512; --panel2:#1f1d18; --line:#2c2a24; --cream:#f3ead8; --muted:#a59d8c; --gold:#FBB818;
-  --good:#7fc58a; --bad:#f0715d;
-  --font:'Heebo',system-ui,'Arial Hebrew',Arial,sans-serif;
+  /* Hookly OS language: near-black page, slate panels, one gold accent; every result opens with a ring and three big numbers */
+  --ink:#0D0C0B; --panel:#131418; --panel2:#1a1c22; --line:#25272f; --cream:#F3EEE6; --muted:#8f939d; --gold:#F2B134;
+  --g1:#E6AD38; --g2:#DB9F3B; --g3:#C2630F; --good:#34d399; --blue:#7aa7ff; --bad:#f87171;
+  --font:'Heebo',system-ui,'Arial Hebrew',Arial,sans-serif; --num:'Rubik','Heebo',system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--ink);color:var(--cream);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:24px 18px 72px;display:flex;flex-direction:column;gap:28px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo svg,.logo img{width:118px;height:auto;display:block}
+body{background:var(--ink);color:var(--cream);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 72px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:104px;height:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--cream);text-decoration:none;white-space:nowrap}
+.pill.mini{padding:2px 8px;font-size:11px;color:var(--muted);font-family:var(--num);font-weight:500}
+a.pill:hover{border-color:var(--gold)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 #34d39966;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
 a{color:var(--gold)}
-.back{color:var(--muted);text-decoration:none;font-size:15px}
-.back:hover{color:var(--cream)}
-.kick{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.04em}
-h1{font-size:clamp(32px,7vw,56px);font-weight:900;line-height:1.06;margin:6px 0 10px;text-wrap:balance}
-h1 b,h2 b{color:var(--gold)}
-h2{font-size:clamp(21px,3.4vw,27px);font-weight:900;margin:0;line-height:1.2;text-wrap:balance}
-h3{font-size:17px;font-weight:700;margin:0}
-p{margin:0;max-width:64ch}
-.lede{color:var(--muted);font-size:19px}
-.muted{color:var(--muted)} .small{font-size:14px} .gold{color:var(--gold)}
-.col{display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--num);font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.12;margin:0 0 4px;text-wrap:balance}
+h1 b,h2 b{background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--num);font-size:18px;font-weight:700;margin:0;line-height:1.25;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:0}
+p{margin:0;max-width:66ch}
+.lede{color:var(--muted);font-size:16px}
+.muted{color:var(--muted)} .small{font-size:13.5px} .gold{color:var(--gold)}
+.col{display:flex;flex-direction:column;gap:14px}
 .rowx{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sb{justify-content:space-between}
 .grid{display:grid;gap:12px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}
-.f>span{font-size:14.5px;color:var(--muted)}
-input,select,textarea{font:inherit;color:var(--cream);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
-textarea{min-height:92px;resize:vertical;line-height:1.5}
+.f>span{font-size:13.5px;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--cream);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#3a3d47}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--gold);color:#141204;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--cream);color:#111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));color:#161006;box-shadow:0 6px 22px #c2630f33}
+.btn.ghost{background:var(--panel);color:var(--cream);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
-.res{background:linear-gradient(180deg,#1d1a10,#141310);border:1px solid #4a3c12;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:16px}
-.big{font-size:clamp(44px,12vw,92px);font-weight:900;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
-.mid{font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
-.chip{font:inherit;font-size:14.5px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:99px;padding:7px 14px}
-.chip.on{background:var(--gold);color:#141204;border-color:var(--gold);font-weight:700}
-.out{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15.5px;line-height:1.65;max-height:520px;overflow:auto}
-.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid #4a3c12;color:var(--gold);border-radius:8px;padding:2px 9px}
-ol.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+/* hero: ring + three numbers + legend + one next step */
+.hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px;background:radial-gradient(520px 300px at 100% 0,#f2b1341f,transparent 70%),var(--panel);overflow:hidden}
+.ring{position:relative;aspect-ratio:1;flex:none;filter:drop-shadow(0 0 22px #f2b13433)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:9}
+.ring .trk{stroke:#23252d}
+.ring .seg{stroke-linecap:butt;animation:draw 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes draw{from{stroke-dasharray:0 264}}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18%}
+.rc b{font-family:var(--num);font-weight:800;font-size:clamp(17px,2.3vw,24px);line-height:1.05;font-variant-numeric:tabular-nums;direction:ltr}
+.rc span{font-size:12.5px;color:var(--muted);margin-top:3px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#0f1014;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;min-width:0;transition:transform .2s,border-color .2s}
+.tile:hover,.lift:hover{transform:translateY(-3px);border-color:#4a3c12}
+.tile b{display:block;font-family:var(--num);font-weight:800;font-size:clamp(19px,2.8vw,28px);line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr}
+.tile span{font-size:12.5px;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.leg b{color:var(--cream);font-family:var(--num)}
+.next{border:1px solid #6b5416;background:#f2b13414;color:var(--gold);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14.5px}
+.hb{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{height:8px;border-radius:99px;background:#23252d;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--gold));border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.chip{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:99px;padding:7px 14px;transition:border-color .15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--cream);color:#111;border-color:var(--cream);font-weight:700}
+.out{white-space:pre-wrap;background:#0f1014;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14.5px;line-height:1.65;max-height:480px;overflow:auto}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#f2b1341c;color:var(--gold);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag.red{background:#f871711f;color:var(--bad)} .tag.green{background:#34d3991f;color:var(--good)} .tag.grey{background:#ffffff10;color:var(--muted)}
+ol.steps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}
+.ico{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 6px 18px #c2630f44}
+.ico svg{width:21px;height:21px;fill:none;stroke:#1a1206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hub a,.hub div.t{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hub a:hover{border-color:var(--gold)}
-.hub .n{color:var(--gold);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
-.hub h3{font-size:20px;font-weight:900;line-height:1.2}
-.cta{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-@media (max-width:600px){.g2,.g3,.hub{grid-template-columns:1fr}}
+.hub a,.hub div.t{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;text-decoration:none;color:var(--cream);background:linear-gradient(180deg,#f2b1340f,transparent 46%),var(--panel);border:1px solid var(--line);border-top:2px solid var(--g3);border-radius:16px;padding:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.hub a:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 34px #0009}
+.hub h3{font-family:var(--num);font-size:17px}
+.cta{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:radial-gradient(420px 200px at 0 100%,#f2b1341a,transparent 70%),var(--panel)}
+details>summary{cursor:pointer;font-weight:700}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}.hero{grid-template-columns:1fr;justify-items:center;padding:18px 14px}.hb{width:100%}.hub{grid-template-columns:1fr}.tile{padding:12px 6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.settled .seg{animation:none}
+.bubble{max-width:82%;padding:9px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.bubble.me{align-self:flex-start;background:linear-gradient(180deg,var(--g1),var(--g2));color:#161006;border-end-start-radius:4px}
+.bubble.them{align-self:flex-end;background:var(--panel2);border:1px solid var(--line);border-end-end-radius:4px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+@media (max-width:600px){.board{grid-template-columns:1fr}}
+.hub .ico{grid-row:1/4}
+.hub .tag{justify-self:start;margin-top:4px}
+@media (max-width:600px){.top .pill:has(+ .pill){display:none}}
 </style>
 </head>
 <body>
@@ -101,19 +140,44 @@ function persist(R,key,cb){
   R.addEventListener('input',()=>{const o={};$$('[data-k]',R).forEach(e=>o[e.dataset.k]=e.value);db.set(key,o);cb&&cb()});
   cb&&cb();
 }
+// --- OS-style visuals ---
+const PAL=['#F2B134','#7aa7ff','#34d399','#f87171','#C2630F','#8b93a3','#b98cff'];
+const FMT={ils:n=>ils(n),int:n=>Math.round(n).toLocaleString('en-US'),pct:n=>n.toFixed(1)+'%',x:n=>'x'+n.toFixed(1)};
+const LAST={};
+// number that counts up from its previous value; call live(root) after writing the html
+const cnt=(key,to,f='int')=>`<b data-cnt="${key}" data-to="${to}" data-f="${f}">${FMT[f](to)}</b>`;
+function live(R,settle=true){
+  if(settle)setTimeout(()=>R.classList.add('settled'),1100); // rings draw in once, not on every keystroke
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  $$('[data-cnt]',R).forEach(e=>{
+    const to=+e.dataset.to,from=LAST[e.dataset.cnt]??0,f=FMT[e.dataset.f],t0=performance.now();LAST[e.dataset.cnt]=to;
+    if(from===to)return;
+    const step=t=>{const k=Math.min(1,(t-t0)/600),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=f(v);if(k<1&&e.isConnected)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+// segs: [[value,color]]; a single [pct,color] with total=100 draws a gauge
+function donut(segs,center,sub,size=210,total){
+  const c=2*Math.PI*42,tot=total||segs.reduce((a,s)=>a+s[0],0)||1;let off=0;
+  return `<div class="ring" style="width:${size}px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/>${segs.map(([v,col])=>{const len=Math.max(0,v)/tot*c,h=len>1.5?`<circle cx="50" cy="50" r="42" class="seg" stroke="${col}" stroke-dasharray="${len-1} ${c}" stroke-dashoffset="${-off}"/>`:'';off+=len;return h}).join('')}</svg><div class="rc">${center}<span>${sub}</span></div></div>`;
+}
+const hero=o=>`<section class="hero">${o.ring}<div class="hb"><div class="trio">${o.trio.map(([v,l])=>`<div class="tile">${v}<span>${l}</span></div>`).join('')}</div>${o.leg?`<div class="leg">${o.leg.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${v}</b></span>`).join('')}</div>`:''}${o.next?`<div class="next">${o.next}</div>`:''}${o.extra||''}</div></section>`;
+const icon=d=>`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></span>`;
+const filled=(R,keys)=>keys.filter(k=>val(R,k)).length;
 function mount(){
   const app=$('#app'),logo=$('#logo').innerHTML,single=window.SINGLE;
-  const cta=`<div class="cta"><h2>רוצים שנבנה את זה אצלכם <b>כמערכת שעובדת לבד?</b></h2><p class="muted">Hookly בונה לעסקים קמפיינים, סוכני AI ואוטומציות. שלחו הודעה ונחזור אליכם.</p><a class="btn" href="https://www.instagram.com/omer_naim12/">הודעה לעומר באינסטגרם</a></div>`;
+  const bar=back=>`<div class="top"><a class="brand" href="${single?'https://www.instagram.com/omer_naim12/':'#'}"><span class="logo">${logo}</span><span class="pill mini">tools</span></a><div class="rowx"><span class="pill"><span class="dot"></span>חינם · בלי הרשמה</span>${back?'<a class="pill" href="#">כל הכלים</a>':''}</div></div>`;
+  const cta=`<div class="cta"><div class="col" style="gap:4px"><h2>רוצים את זה אצלכם <b>כמערכת שעובדת לבד?</b></h2><span class="muted small">Hookly בונה לעסקים קמפיינים, סוכני AI ואוטומציות.</span></div><a class="btn gold" href="https://www.instagram.com/omer_naim12/">הודעה לעומר באינסטגרם</a></div>`;
   function show(){
     const t=TOOLS.find(t=>t.id===(single||location.hash.slice(1)));
     if(!t){
-      app.innerHTML=`<div class="top"><div class="logo">${logo}</div></div>
-      <header><div class="kick">10 מוצרי חדירה</div><h1>כלים שנותנים במתנה <b>תמורת עוקב</b></h1><p class="lede">כל כלי עובד בדפדפן, בלי הרשמה ובלי עלות הפעלה. מילת התגובה מופיעה על כל כרטיס.</p></header>
-      <div class="hub"><div class="t"><span class="n">01 · תגובה: פגישה</span><h3>מקליט הפגישות</h3><span class="muted small">קיים. אפליקציה שמסכמת פגישות לטלגרם.</span></div>
-      ${TOOLS.map(t=>`<a href="#${t.id}"><span class="n">${t.n} · תגובה: ${t.kw}</span><h3>${t.title}</h3><span class="muted small">${t.sub}</span></a>`).join('')}</div>`;
+      app.innerHTML=`${bar()}<header><h1>כלים חינמיים <b>לעסק שרוצה לגדול</b></h1><p class="lede">עובדים בדפדפן, בלי הרשמה. בוחרים כלי ומקבלים תוצאה בתוך דקה.</p></header>
+      ${hero({ring:donut(TOOLS.map((t,i)=>[1,PAL[i%PAL.length]]).concat([[1,PAL[5]]]),cnt('hub',TOOLS.length+1),'כלים'),trio:[[cnt('hub0',0,'ils'),'עלות'],[cnt('hub1',60),'שניות לתוצאה'],[cnt('hub2',0),'הרשמות']],next:'התחילו ממחשבון הדליפה: שש שאלות ומספר אחד.'})}
+      <div class="hub"><div class="t">${icon('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3')}<h3>מקליט הפגישות</h3><span class="muted small">אפליקציה שמסכמת כל פגישה ושולחת משימות לטלגרם.</span><span class="tag grey" style="align-self:flex-start">תגובה: פגישה</span></div>
+      ${TOOLS.map(t=>`<a href="#${t.id}">${icon(t.ic)}<h3>${t.title}</h3><span class="muted small">${t.sub}</span><span class="tag" style="align-self:flex-start">תגובה: ${t.kw}</span></a>`).join('')}</div>${cta}`;
+      live(app,false);
     }else{
-      app.innerHTML=`<div class="top"><div class="logo">${logo}</div>${single?'':'<a class="back" href="#">כל הכלים ←</a>'}</div>
-      <header><div class="kick">מתנה מ-Hookly</div><h1>${t.h1||t.title}</h1><p class="lede">${t.sub}</p></header><div class="col" id="tool"></div>${cta}`;
+      app.innerHTML=`${bar(!single)}<header class="rowx" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">${icon(t.ic)}<div><h1>${t.h1||t.title}</h1><p class="lede">${t.sub}</p></div></header><div class="col" id="tool"></div>${cta}`;
       t.init($('#tool'));
     }
     scrollTo(0,0);
@@ -128,23 +192,25 @@ function leakCalc({leads,deal,close,speed,fu,store}){
   const month=leads*(pot-close)/100*deal, sum=speed+fu+store;
   return {pot,month,year:month*12,parts:parts.map(([n,v])=>({n,v,amt:sum?month*12*v/sum:0})).sort((a,b)=>b.amt-a.amt)};
 }
-TOOLS.push({id:'leak',kw:'דליפה',n:'02',title:'מחשבון הדליפה',h1:'כמה כסף <b>דולף לכם</b> מהלידים',sub:'שש שאלות, מספר אחד, ושלושה דברים לתקן השבוע.',
+TOOLS.push({id:'leak',kw:'דליפה',n:'02',ic:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',title:'מחשבון הדליפה',h1:'כמה כסף <b>דולף לכם</b> מהלידים',sub:'שש שאלות, מספר אחד, ושלושה דברים לתקן השבוע.',
 init(R){
   const fix={'מהירות תגובה':'הודעה אוטומטית אישית שיוצאת לליד בתוך דקה, ושיחה באותה שעה.','מעקב אחרי מי שלא ענה':'רצף קבוע של 5 נגיעות ב-10 ימים: שיחה, וואטסאפ, שיחה, הודעת ערך, הודעת סגירה.','סדר ורישום':'לוח אחד שבו כל ליד מקבל סטטוס ותאריך לנגיעה הבאה. בלי וואטסאפ ובלי זיכרון.'};
-  R.innerHTML=`<div class="card grid g2">
-  ${N('leads','כמה לידים נכנסים בחודש',40)}${N('deal','שווי עסקה ממוצעת בשקלים',3000)}${N('close','כמה אחוז מהלידים נסגרים היום',10)}
-  ${S('speed','תוך כמה זמן חוזרים לליד חדש',[[0,'עד 5 דקות'],[.15,'עד שעה'],[.3,'באותו יום'],[.5,'למחרת או יותר']],.3)}
-  ${S('fu','כמה פעמים מנסים ליד שלא ענה',[[.35,'פעם אחת או בכלל לא'],[.15,'פעמיים או שלוש'],[0,'חמש פעמים ומעלה']],.35)}
-  ${S('store','איפה הלידים רשומים',[[.15,'בוואטסאפ ובראש'],[.08,'באקסל שלא תמיד מעודכן'],[0,'ב-CRM עם סטטוסים']],.08)}</div>
-  <div class="res"><div class="muted">הכסף שנשאר על הרצפה בשנה</div><div class="big" id="lk-big"></div><p id="lk-line"></p><div class="col" id="lk-parts"></div>
-  <div class="rowx"><button class="btn" id="lk-copy">העתקת התוצאה</button></div></div>
-  <details class="card small muted"><summary>איך חישבנו</summary><p>לכל פער בטיפול יש תוספת סגירה מוערכת: תגובה איטית עד 50%, מעט מעקב עד 35%, חוסר סדר עד 15%. אלה הערכות של Hookly מניסיון עם לקוחות, לא מחקר. אחוז הסגירה האפשרי מוגבל ל-60%.</p></details>`;
+  R.innerHTML=`<div id="lk-hero"></div><div class="split"><div class="card grid g2 in">
+  ${N('leads','לידים בחודש',40)}${N('deal','שווי עסקה בשקלים',3000)}${N('close','אחוז סגירה היום',10)}
+  ${S('speed','תוך כמה זמן חוזרים לליד',[[0,'עד 5 דקות'],[.15,'עד שעה'],[.3,'באותו יום'],[.5,'למחרת או יותר']],.3)}
+  ${S('fu','כמה פעמים מנסים מי שלא ענה',[[.35,'פעם אחת או בכלל לא'],[.15,'פעמיים או שלוש'],[0,'חמש פעמים ומעלה']],.35)}
+  ${S('store','איפה הלידים רשומים',[[.15,'בוואטסאפ ובראש'],[.08,'באקסל לא מעודכן'],[0,'ב-CRM עם סטטוסים']],.08)}</div>
+  <div class="card col"><div class="rowx sb"><h2>איפה זה דולף</h2><button class="btn ghost sm" id="lk-copy">העתקת התוצאה</button></div><div class="col" id="lk-parts"></div>
+  <details class="small muted"><summary>איך חישבנו</summary><p style="margin-top:8px">לכל פער בטיפול יש תוספת סגירה מוערכת: תגובה איטית עד 50%, מעט מעקב עד 35%, חוסר סדר עד 15%. אלה הערכות של Hookly מניסיון עם לקוחות, לא מחקר. אחוז הסגירה האפשרי מוגבל ל-60%.</p></details></div></div>`;
   persist(R,'leak',()=>{
-    const r=leakCalc({leads:num(val(R,'leads')),deal:num(val(R,'deal')),close:Math.min(100,num(val(R,'close'))),speed:+val(R,'speed'),fu:+val(R,'fu'),store:+val(R,'store')});
-    $('#lk-big',R).textContent=ils(r.year);
-    $('#lk-line',R).innerHTML=r.year?`זה ${ils(r.month)} בחודש. עם אותם לידים בדיוק אפשר להגיע ל-<b class="gold">${r.pot.toFixed(1)}%</b> סגירה.`:'המחשבון לא מוצא דליפה בטיפול. צוואר הבקבוק שלכם הוא כמות הלידים.';
-    $('#lk-parts',R).innerHTML=r.parts.filter(p=>p.amt).map((p,i)=>`<div class="col" style="gap:6px"><div class="rowx" style="justify-content:space-between"><b>${i+1}. ${p.n}</b><span class="gold">${ils(p.amt)}</span></div><div class="bar"><i style="width:${Math.round(p.amt/r.year*100)}%"></i></div><span class="muted small">${fix[p.n]}</span></div>`).join('');
-    $('#lk-copy',R).onclick=e=>copy(`מחשבון הדליפה של Hookly: דולפים לי ${ils(r.year)} בשנה מלידים שלא טופלו נכון.\n${r.parts.filter(p=>p.amt).map(p=>`${p.n}: ${ils(p.amt)}`).join('\n')}`,e.target);
+    const leads=num(val(R,'leads')),deal=num(val(R,'deal')),close=Math.min(100,num(val(R,'close')));
+    const r=leakCalc({leads,deal,close,speed:+val(R,'speed'),fu:+val(R,'fu'),store:+val(R,'store')}),ps=r.parts.filter(p=>p.amt);
+    $('#lk-hero',R).innerHTML=hero({ring:donut(ps.map((p,i)=>[p.amt,PAL[i]]),cnt('lk',r.year,'ils'),'דולף בשנה'),
+      trio:[[cnt('lk1',r.month,'ils'),'בכל חודש'],[cnt('lk2',r.pot,'pct'),'סגירה אפשרית'],[cnt('lk3',deal?r.month/deal:0),'עסקאות שהלכו בחודש']],
+      leg:ps.map((p,i)=>[p.n,ils(p.amt),PAL[i]]),next:ps.length?`לתקן קודם: ${ps[0].n}`:'אין דליפה בטיפול. צוואר הבקבוק שלכם הוא כמות הלידים.'});
+    $('#lk-parts',R).innerHTML=ps.map((p,i)=>`<div class="col" style="gap:6px"><div class="rowx sb"><b>${i+1}. ${p.n}</b><b style="color:${PAL[i]};font-family:var(--num)">${ils(p.amt)}</b></div><div class="bar"><i style="width:${Math.round(p.amt/r.year*100)}%;background:${PAL[i]}"></i></div><span class="muted small">${fix[p.n]}</span></div>`).join('')||'<span class="muted">הטיפול בלידים שלכם מסודר.</span>';
+    $('#lk-copy',R).onclick=e=>copy(`מחשבון הדליפה של Hookly: דולפים לי ${ils(r.year)} בשנה מלידים שלא טופלו נכון.\n${ps.map(p=>`${p.n}: ${ils(p.amt)}`).join('\n')}`,e.target);
+    live(R);
   });
 }});
 
@@ -157,30 +223,36 @@ const HOOKS={
 'סיפור':['לפני שנה כמעט ויתרתי. הנה מה שהשתנה','לקוח אמר לי משפט אחד ששינה לי את כל הגישה ל{t}','הטעות הכי יקרה שעשיתי ב{t}','ככה התחלתי, בלי ניסיון ובלי קשרים','קיבלתי "לא" עשר פעמים ברצף. בפעם ה-11 הבנתי משהו','יום אחד הבנתי שאני עושה את הכול הפוך','השיחה הזאת עם לקוח לא יצאה לי מהראש','אף פעם לא סיפרתי את זה על הדרך שלי ב{t}','מה למדתי מהלקוח הכי קשה שהיה לי','רגע לפני שסגרתי את העסק, קרה משהו'],
 'הוכחה':['ככה עזרנו ללקוח {r} בתוך חודש','לפני ואחרי: מה קורה כשמטפלים ב{t} כמו שצריך','צילום מסך אחד ששווה יותר מאלף מילים','זה מה שלקוחות אומרים אחרי הפגישה הראשונה','בואו אראה לכם בדיוק איך עושים את זה, צעד אחרי צעד','ככה בדיוק אנחנו עוזרים ללקוחות {r}','הנה מה ששינינו אצל לקוח אחד, ומה קרה אחר כך','שאלתם איך זה נראה מבפנים. אז הנה','בדקנו את זה על עצמנו לפני שהצענו לכם','התוצאה הזאת לקחה פחות זמן ממה שחושבים'],
 'דחיפות':['אם אתם {a}, אל תדלגו על הסרטון הזה','בעוד חצי שנה תצטערו שלא התחלתם היום','המתחרים שלכם כבר עושים את זה. אתם?','שמרו את זה לפני שזה ייעלם לכם בפיד','רוב האנשים יראו את זה ולא יעשו כלום. אל תהיו רוב האנשים','כל יום שעובר בלי זה עולה לכם כסף','תבדקו את זה עוד היום. זה לוקח שתי דקות','זה הולך להשתנות בקרוב, וכדאי שתדעו','מי שיבין את זה עכשיו יהיה צעד לפני כולם','שלחו את זה למי שחייב לשמוע את זה']};
-TOOLS.push({id:'hooks',kw:'הוק',n:'03',title:'בנק ההוקים',h1:'70 פתיחים <b>שעוצרים גלילה</b>',sub:'ממלאים שלושה שדות פעם אחת, וכל ההוקים נכתבים על העסק שלכם.',
+TOOLS.push({id:'hooks',kw:'הוק',n:'03',ic:'M13 2 4 14h7l-1 8 9-12h-7z',title:'בנק ההוקים',h1:'70 פתיחים <b>שעוצרים גלילה</b>',sub:'ממלאים שלושה שדות פעם אחת, וכל ההוקים נכתבים על העסק שלכם.',
 init(R){
-  let cat='הכול',fav=db.get('hooks_fav',[]);
-  const all=Object.entries(HOOKS).flatMap(([c,l])=>l.map(h=>({c,h})));
-  R.innerHTML=`<div class="card grid g3">${F('t','התחום שלכם','value="שיווק"')}${F('a','הלקוחות שלכם, ברבים','value="בעלי עסקים"')}${F('r','מה הם רוצים, בפועל','value="להביא לקוחות חדשים"')}</div>
-  <div class="res"><div class="muted">הוק אקראי</div><div class="mid" id="hk-rnd"></div><div class="rowx"><button class="btn" id="hk-spin">עוד אחד</button><button class="btn ghost" id="hk-rc">העתקה</button></div></div>
-  <div class="rowx" id="hk-cats"></div><div class="col" id="hk-list" style="gap:8px"></div>
+  let cat='הכול',fav=db.get('hooks_fav',[]),cur;
+  const cats=Object.keys(HOOKS),all=Object.entries(HOOKS).flatMap(([c,l])=>l.map(h=>({c,h})));
+  R.innerHTML=`<div id="hk-hero"></div><div class="card grid g3 in">${F('t','התחום שלכם','value="שיווק"')}${F('a','הלקוחות שלכם, ברבים','value="בעלי עסקים"')}${F('r','מה הם רוצים, בפועל','value="להביא לקוחות חדשים"')}</div>
+  <div class="rowx" id="hk-cats"></div><div class="grid g2" id="hk-list"></div>
   <p class="muted small">הוקים של הוכחה וסיפור מפרסמים רק אם הם נכונים אצלכם.</p>`;
   const fill=h=>h.replace(/\{(\w)\}/g,(_,k)=>val(R,k)||{t:'התחום',a:'הלקוחות',r:'להצליח'}[k]);
-  const spin=()=>$('#hk-rnd',R).textContent=fill(all[Math.floor(Math.random()*all.length)].h);
-  function list(){
-    $('#hk-cats',R).innerHTML=['הכול',...Object.keys(HOOKS),'שמורים'].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}${c==='שמורים'?' '+fav.length:''}</button>`).join('');
-    const rows=all.filter(x=>cat==='הכול'||(cat==='שמורים'?fav.includes(x.h):x.c===cat));
-    $('#hk-list',R).innerHTML=rows.map(x=>`<div class="card rowx" style="padding:12px 14px;justify-content:space-between;flex-wrap:nowrap"><span>${esc(fill(x.h))}</span><span class="rowx" style="flex-wrap:nowrap;flex:none"><button class="btn ghost sm" data-fav="${esc(x.h)}" aria-label="שמירה">${fav.includes(x.h)?'★':'☆'}</button><button class="btn ghost sm" data-cp="${esc(x.h)}">העתקה</button></span></div>`).join('')||'<p class="muted">עוד לא שמרתם הוקים. לחצו על הכוכב.</p>';
+  function top(){
+    $('#hk-hero',R).innerHTML=hero({ring:donut(cats.map((c,i)=>[HOOKS[c].length,PAL[i]]),cnt('hk',all.length),'הוקים'),
+      trio:[[cnt('hk1',cats.length),'סגנונות'],[cnt('hk2',fav.length),'שמרתם'],[cnt('hk3',3),'שדות למילוי']],
+      leg:cats.map((c,i)=>[c,HOOKS[c].length,PAL[i]]),
+      extra:`<div class="card col" style="gap:10px;background:#0f1014"><span class="tag" style="align-self:flex-start;background:${PAL[cats.indexOf(cur.c)]}22;color:${PAL[cats.indexOf(cur.c)]}">${cur.c}</span><div style="font-family:var(--num);font-weight:700;font-size:clamp(19px,3vw,25px);line-height:1.3">${esc(fill(cur.h))}</div><div class="rowx"><button class="btn gold sm" id="hk-spin">הוק אחר</button><button class="btn ghost sm" id="hk-rc">העתקה</button></div></div>`});
+    live(R);
   }
+  function list(){
+    $('#hk-cats',R).innerHTML=['הכול',...cats,'שמורים'].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}${c==='שמורים'?' '+fav.length:''}</button>`).join('');
+    const rows=all.filter(x=>cat==='הכול'||(cat==='שמורים'?fav.includes(x.h):x.c===cat));
+    $('#hk-list',R).innerHTML=rows.map(x=>`<div class="card lift rowx sb" style="padding:12px 14px;flex-wrap:nowrap;border-inline-start:3px solid ${PAL[cats.indexOf(x.c)]};transition:transform .2s,border-color .2s"><span>${esc(fill(x.h))}</span><span class="rowx" style="flex-wrap:nowrap;flex:none;gap:6px"><button class="btn ghost sm" data-fav="${esc(x.h)}" aria-label="שמירה">${fav.includes(x.h)?'★':'☆'}</button><button class="btn ghost sm" data-cp="${esc(x.h)}">העתקה</button></span></div>`).join('')||'<p class="muted">עוד לא שמרתם הוקים. לחצו על הכוכב.</p>';
+  }
+  const spin=()=>{cur=all[Math.floor(Math.random()*all.length)];top()};
   R.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.c){cat=b.dataset.c;list()}
     else if(b.dataset.cp)copy(fill(b.dataset.cp),b);
-    else if(b.dataset.fav){const h=b.dataset.fav;fav=fav.includes(h)?fav.filter(x=>x!==h):[...fav,h];db.set('hooks_fav',fav);list()}
+    else if(b.dataset.fav){const h=b.dataset.fav;fav=fav.includes(h)?fav.filter(x=>x!==h):[...fav,h];db.set('hooks_fav',fav);list();top()}
     else if(b.id==='hk-spin')spin();
-    else if(b.id==='hk-rc')copy($('#hk-rnd',R).textContent,b);
+    else if(b.id==='hk-rc')copy(fill(cur.h),b);
   });
-  persist(R,'hooks',()=>{list();spin()});
+  cur=all[0];persist(R,'hooks',()=>{list();top()});
 }});
 
 // 5 axes x 3 questions, each answer scores 0..3 by its position
@@ -211,26 +283,35 @@ const AX=[
  ['איך אתם משתמשים ב-AI בעסק?',['לא משתמשים','שואלים את ChatGPT לפעמים','חלק קבוע מהעבודה','סוכנים שעובדים בשבילי']]],
  ['רשמו שלוש משימות שחוזרות כל שבוע והפכו אחת לאוטומטית.','מענה ראשוני אוטומטי לכל פנייה, בכל שעה.','סוכן AI אחד שעונה על השאלות הנפוצות.']]];
 const scoreOf=ans=>Math.round(ans.reduce((a,b)=>a+b,0)/(ans.length*3)*100);
-TOOLS.push({id:'score',kw:'אבחון',n:'04',title:'אבחון שיווק ב-90 שניות',h1:'איפה העסק שלכם <b>תקוע באמת</b>',sub:'15 שאלות קצרות. ציון מ-100, צוואר הבקבוק שלכם, ושלושה צעדים לתיקון.',
+// five-axis radar: grid rings plus the score polygon
+function radar(ax){
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/ax.length;return [100+Math.cos(a)*r,100+Math.sin(a)*r]},poly=r=>ax.map((_,i)=>pt(i,typeof r==='function'?r(i):r).map(n=>n.toFixed(1)).join(',')).join(' ');
+  return `<svg viewBox="-30 0 260 200" style="width:100%;max-width:420px;display:block;margin:auto" role="img" aria-label="ציון לפי תחום">${[25,50,75].map(r=>`<polygon points="${poly(r)}" fill="none" stroke="#25272f"/>`).join('')}${ax.map((_,i)=>`<line x1="100" y1="100" x2="${pt(i,75)[0]}" y2="${pt(i,75)[1]}" stroke="#25272f"/>`).join('')}
+  <polygon points="${poly(i=>Math.max(4,ax[i].s*.75))}" fill="#f2b13433" stroke="#F2B134" stroke-width="2" stroke-linejoin="round"/>${ax.map((a,i)=>{const [x,y]=pt(i,92);return `<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#8f939d" font-family="Heebo,sans-serif">${a.n} ${a.s}</text>`}).join('')}</svg>`;
+}
+TOOLS.push({id:'score',kw:'אבחון',n:'04',ic:'M3 12h4l3-8 4 16 3-8h4',title:'אבחון שיווק ב-90 שניות',h1:'איפה העסק שלכם <b>תקוע באמת</b>',sub:'15 שאלות קצרות. ציון מ-100, צוואר הבקבוק שלכם, ושלושה צעדים לתיקון.',
 init(R){
   const Q=AX.flatMap((a,ai)=>a[2].map(q=>({ai,q})));
   let ans=db.get('score',[]);
   function draw(){
     if(ans.length<Q.length){
       const i=ans.length,{ai,q}=Q[i];
-      R.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
-      <div class="card col"><span class="tag" style="align-self:flex-start">${AX[ai][0]} · ${i+1} מתוך ${Q.length}</span><h2>${q[0]}</h2>
-      <div class="col" style="gap:8px">${q[1].map((o,s)=>`<button class="btn ghost" style="justify-content:flex-start;text-align:start" data-s="${s}">${o}</button>`).join('')}</div>
-      ${i?'<button class="btn ghost sm" id="sc-back" style="align-self:flex-start">חזרה לשאלה הקודמת</button>':''}</div>`;
-      return;
+      R.innerHTML=`<div class="hero" style="grid-template-columns:auto minmax(0,1fr)">${donut([[i,'#F2B134']],cnt('scq',i+1),`מתוך ${Q.length}`,130,Q.length)}
+      <div class="hb"><div class="rowx" style="gap:6px">${AX.map((a,k)=>`<span class="tag ${k<ai?'green':k===ai?'':'grey'}">${a[0]}</span>`).join('')}</div><h2 style="font-size:clamp(20px,3.2vw,26px)">${q[0]}</h2></div></div>
+      <div class="grid g2">${q[1].map((o,s)=>`<button class="btn ghost lift" style="justify-content:flex-start;text-align:start;padding:16px;font-size:15.5px" data-s="${s}"><span class="tag grey">${s+1}</span>${o}</button>`).join('')}</div>
+      ${i?'<button class="btn ghost sm" id="sc-back" style="align-self:flex-start">לשאלה הקודמת</button>':''}`;
+      return live(R);
     }
-    const ax=AX.map((a,ai)=>({n:a[0],d:a[1],fix:a[3],s:scoreOf(ans.slice(ai*3,ai*3+3))})),tot=scoreOf(ans),weak=[...ax].sort((a,b)=>a.s-b.s)[0];
+    const ax=AX.map((a,ai)=>({n:a[0],d:a[1],fix:a[3],s:scoreOf(ans.slice(ai*3,ai*3+3))})),tot=scoreOf(ans),sorted=[...ax].sort((a,b)=>a.s-b.s),weak=sorted[0],best=sorted[4];
+    R.classList.remove('settled');
     const label=tot<35?'העסק רץ על מזל':tot<60?'יש מנוע, אין הגה':tot<80?'מערכת שעובדת, עם חורים':'מכונה משומנת';
-    R.innerHTML=`<div class="res"><div class="muted">הציון שלכם</div><div class="big">${tot}</div><h2>${label}</h2>
-    <div class="col" style="gap:10px">${ax.map(a=>`<div class="col" style="gap:5px"><div class="rowx" style="justify-content:space-between"><b>${a.n}</b><span class="${a===weak?'gold':'muted'}">${a.s}</span></div><div class="bar"><i style="width:${a.s}%;background:${a===weak?'var(--bad)':'var(--gold)'}"></i></div></div>`).join('')}</div></div>
-    <div class="card col"><span class="tag" style="align-self:flex-start">צוואר הבקבוק</span><h2>${weak.n}: ${weak.d}</h2><p class="muted">זה התחום שמגביל את כל השאר. שלושה צעדים לשבועיים הקרובים:</p><ol class="steps">${weak.fix.map(f=>`<li>${f}</li>`).join('')}</ol>
-    <div class="rowx"><button class="btn" id="sc-copy">העתקת התוצאה</button><button class="btn ghost" id="sc-again">מילוי מחדש</button></div></div>`;
+    R.innerHTML=`${hero({ring:donut([[tot,tot<35?'#f87171':tot<60?'#F2B134':'#34d399']],cnt('sc',tot),'מתוך 100',210,100),
+      trio:[[`<b style="color:var(--bad)">${weak.s}</b>`,`הכי חלש: ${weak.n}`],[`<b style="color:var(--good)">${best.s}</b>`,`הכי חזק: ${best.n}`],[cnt('sc3',100-tot),'נקודות לשיפור']],next:label})}
+    <div class="split"><div class="card">${radar(ax)}</div>
+    <div class="card col"><span class="tag red" style="align-self:flex-start">צוואר הבקבוק</span><h2>${weak.n}: ${weak.d}</h2><p class="muted small">זה התחום שמגביל את כל השאר. שלושה צעדים לשבועיים הקרובים:</p><ol class="steps">${weak.fix.map(f=>`<li>${f}</li>`).join('')}</ol>
+    <div class="rowx"><button class="btn" id="sc-copy">העתקת התוצאה</button><button class="btn ghost" id="sc-again">מילוי מחדש</button></div></div></div>`;
     $('#sc-copy',R).onclick=e=>copy(`אבחון השיווק של Hookly: ${tot} מתוך 100 (${label}).\n${ax.map(a=>`${a.n}: ${a.s}`).join(' | ')}\nצוואר הבקבוק: ${weak.n}.\n${weak.fix.map((f,i)=>`${i+1}. ${f}`).join('\n')}`,e.target);
+    live(R);
   }
   R.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -240,18 +321,23 @@ init(R){
   draw();
 }});
 
-TOOLS.push({id:'agent',kw:'סוכן',n:'05',title:'בונה סוכן AI לעסק',h1:'סוכן AI שעונה ללקוחות <b>בעשר דקות</b>',sub:'ממלאים פרטים על העסק ומקבלים הוראות מלאות לסוכן. מדביקים ב-ChatGPT או ב-Claude והוא עובד.',
+TOOLS.push({id:'agent',kw:'סוכן',n:'05',ic:'M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01',title:'בונה סוכן AI לעסק',h1:'סוכן AI שעונה ללקוחות <b>בעשר דקות</b>',sub:'ממלאים פרטים על העסק ומקבלים הוראות מלאות לסוכן. מדביקים ב-ChatGPT או ב-Claude והוא עובד.',
 init(R){
-  const goals={meet:['לקבוע פגישה או שיחה','המטרה שלך בכל שיחה היא לקבוע פגישה או שיחת טלפון. אחרי שהבנת את הצורך, הצע שני מועדים אפשריים ובקש שם מלא וטלפון.'],lead:['לאסוף פרטים ולהעביר אליי','המטרה שלך היא לאסוף שם מלא, טלפון ותיאור קצר של הצורך, ולומר ללקוח שנציג יחזור אליו.'],faq:['לענות על שאלות','המטרה שלך היא לענות על שאלות במדויק ובקצרה, ולהציע עזרה נוספת בסוף כל תשובה.'],sale:['לסגור מכירה','המטרה שלך היא להוביל את הלקוח לרכישה. הבן את הצורך, התאם מוצר, ענה על התנגדויות ושלח את קישור התשלום.']};
-  R.innerHTML=`<div class="card col"><div class="grid g2">${F('biz','שם העסק','placeholder="לדוגמה: קליניקת שקד"')}${F('name','שם לסוכן','value="מאיה"')}
+  const goals={meet:['לקבוע פגישה או שיחה','המטרה שלך בכל שיחה היא לקבוע פגישה או שיחת טלפון. אחרי שהבנת את הצורך, הצע שני מועדים אפשריים ובקש שם מלא וטלפון.','מתי נוח לך לשיחה קצרה, מחר בבוקר או אחר הצהריים?'],lead:['לאסוף פרטים ולהעביר אליי','המטרה שלך היא לאסוף שם מלא, טלפון ותיאור קצר של הצורך, ולומר ללקוח שנציג יחזור אליו.','אשמח לשם מלא ולטלפון, ונחזור אליך עוד היום.'],faq:['לענות על שאלות','המטרה שלך היא לענות על שאלות במדויק ובקצרה, ולהציע עזרה נוספת בסוף כל תשובה.','יש עוד משהו שאפשר לעזור בו?'],sale:['לסגור מכירה','המטרה שלך היא להוביל את הלקוח לרכישה. הבן את הצורך, התאם מוצר, ענה על התנגדויות ושלח את קישור התשלום.','רוצה שאשלח לך קישור לתשלום ונתחיל?']};
+  const KEYS=['biz','name','what','faq','hours','human','no'];
+  R.innerHTML=`<div id="ag-hero"></div><div class="split"><div class="card col in"><div class="grid g2">${F('biz','שם העסק','placeholder="לדוגמה: קליניקת שקד"')}${F('name','שם לסוכן','value="מאיה"')}
   ${S('goal','מה הסוכן צריך להשיג',Object.entries(goals).map(([k,v])=>[k,v[0]]),'meet')}${S('tone','טון הדיבור',[['חם ואישי, בגובה העיניים','חם ואישי'],['מקצועי, ענייני ומכבד','מקצועי וענייני'],['קליל, צעיר ועם הומור עדין','קליל וצעיר']])}</div>
   ${T('what','מה אתם מוכרים ולמי','שירות, מחירים, אזור, קהל יעד')}${T('faq','שאלות נפוצות והתשובות שלכם','שאלה: כמה זה עולה?\nתשובה: החל מ-350 שקל לטיפול.')}
-  <div class="grid g2">${F('hours','שעות פעילות','value="ראשון עד חמישי, 9:00 עד 18:00"')}${F('human','לאן מעבירים לנציג אנושי','placeholder="טלפון או וואטסאפ"')}</div>
+  <div class="grid g2">${F('hours','שעות פעילות','value="ראשון עד חמישי, 9:00 עד 18:00"')}${F('human','לאן מעבירים לנציג','placeholder="טלפון או וואטסאפ"')}</div>
   ${T('no','מה אסור לסוכן לומר או להבטיח','לדוגמה: לא לתת הנחות, לא לתת ייעוץ רפואי')}</div>
-  <div class="res"><div class="rowx" style="justify-content:space-between"><h2>ההוראות לסוכן שלכם</h2><button class="btn" id="ag-copy">העתקה</button></div><div class="out" id="ag-out"></div></div>
-  <div class="card col"><h3>איפה מדביקים</h3><ol class="steps"><li>ב-ChatGPT: יוצרים GPT חדש ומדביקים בשדה Instructions.</li><li>ב-Claude: יוצרים Project ומדביקים בהוראות הפרויקט.</li><li>בוואטסאפ או באינסטגרם: מדביקים בשדה ההנחיות של ה-AI במערכת הצ׳אט שלכם, למשל ManyChat.</li></ol></div>`;
+  <div class="col"><div class="card col"><div class="rowx sb"><h2>ההוראות לסוכן</h2><button class="btn gold sm" id="ag-copy">העתקה</button></div><div class="out" id="ag-out"></div></div>
+  <div class="card col"><h3>איפה מדביקים</h3><ol class="steps small"><li>ב-ChatGPT: יוצרים GPT חדש ומדביקים בשדה Instructions.</li><li>ב-Claude: יוצרים Project ומדביקים בהוראות הפרויקט.</li><li>בוואטסאפ או באינסטגרם: בשדה ההנחיות של ה-AI במערכת הצ׳אט, למשל ManyChat.</li></ol></div></div></div>`;
   persist(R,'agent',()=>{
-    const v=k=>val(R,k),g=goals[v('goal')][1];
+    const v=k=>val(R,k),g=goals[v('goal')],n=filled(R,KEYS),pct=Math.round(n/KEYS.length*100),nm=esc(v('name')||'הסוכן'),bz=esc(v('biz')||'העסק שלכם');
+    $('#ag-hero',R).innerHTML=hero({ring:donut([[pct,pct<60?'#F2B134':'#34d399']],cnt('ag',pct,'int'),'אחוז מוכנות',190,100),
+      trio:[[cnt('ag1',n),`מתוך ${KEYS.length} שדות`],[cnt('ag2',24),'שעות ביממה'],[cnt('ag3',0,'ils'),'עלות הקמה']],
+      next:pct<100?'כל שדה שתמלאו הופך את הסוכן למדויק יותר.':'הסוכן מוכן. העתיקו את ההוראות והדביקו.',
+      extra:`<div class="card col" style="gap:8px;background:#0f1014"><span class="muted small">ככה תיראה שיחה</span><div class="bubble them">היי, אפשר פרטים?</div><div class="bubble me">היי, כאן ${nm} מ${bz}. במה אפשר לעזור?</div><div class="bubble them">רציתי לשמוע על השירות</div><div class="bubble me">${g[2]}</div></div>`});
     $('#ag-out',R).textContent=`אתה ${v('name')||'הסוכן'}, נציג השירות והמכירות של ${v('biz')||'[שם העסק]'}. אתה עונה ללקוחות בצ׳אט בעברית.
 
 # על העסק
@@ -259,7 +345,7 @@ ${v('what')||'[מה העסק מוכר ולמי]'}
 שעות פעילות: ${v('hours')||'[שעות]'}
 
 # המטרה שלך
-${g}
+${g[1]}
 
 # איך אתה מדבר
 - טון: ${v('tone')}.
@@ -282,6 +368,7 @@ ${v('faq')||'[שאלות נפוצות ותשובות]'}
 - אל תמציא מחירים, מועדים או הבטחות.
 ${v('no')?v('no').split('\n').filter(Boolean).map(l=>'- '+l.replace(/^[-\s]+/,'')).join('\n')+'\n':''}- אם הלקוח כועס, מבקש אדם, או שהנושא רגיש: העבר ל${v('human')||'[פרטי נציג]'} ואמור ללקוח שיחזרו אליו.
 - מחוץ לשעות הפעילות אמור מתי יחזרו אליו.`;
+    live(R);
   });
   $('#ag-copy',R).onclick=e=>copy($('#ag-out',R).textContent,e.target);
 }});
@@ -290,18 +377,22 @@ function cplCalc({deal,margin,buys,close,share,want}){
   const profit=deal*margin/100*buys, cac=profit*share/100, c=close/100;
   return {profit,cac,cpl:cac*c,breakCpl:profit*c,leads:c?want/c:0,budget:want*cac,roas:cac?deal*buys/cac:0};
 }
-TOOLS.push({id:'cpl',kw:'ליד',n:'06',title:'כמה מותר לשלם על ליד',h1:'כמה <b>מותר לכם לשלם</b> על ליד',sub:'המספר שמעליו הקמפיין מפסיד כסף, והתקציב שצריך כדי להגיע ליעד הלקוחות שלכם.',
+TOOLS.push({id:'cpl',kw:'ליד',n:'06',ic:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',title:'כמה מותר לשלם על ליד',h1:'כמה <b>מותר לכם לשלם</b> על ליד',sub:'המספר שמעליו הקמפיין מפסיד כסף, והתקציב שצריך כדי להגיע ליעד הלקוחות שלכם.',
 init(R){
-  R.innerHTML=`<div class="card grid g2">${N('deal','שווי עסקה ממוצעת בשקלים',3000)}${N('margin','כמה אחוז מזה נשאר רווח',60)}${N('buys','כמה פעמים לקוח קונה בממוצע',1)}${N('close','כמה אחוז מהלידים נסגרים',10)}${N('share','כמה אחוז מהרווח מוכנים להשקיע בשיווק',30)}${N('want','כמה לקוחות חדשים רוצים בחודש',5)}</div>
-  <div class="res"><div class="muted">המחיר המקסימלי לליד</div><div class="big" id="cp-big"></div><p id="cp-line"></p>
-  <div class="grid g3" id="cp-tiles"></div><button class="btn" id="cp-copy" style="align-self:flex-start">העתקת התוצאה</button></div>`;
+  R.innerHTML=`<div id="cp-hero"></div><div class="split"><div class="card grid g2 in">${N('deal','שווי עסקה בשקלים',3000)}${N('margin','אחוז רווח מעסקה',60)}${N('buys','קניות ללקוח בממוצע',1)}${N('close','אחוז סגירה מלידים',10)}${N('share','אחוז מהרווח לשיווק',30)}${N('want','לקוחות חדשים בחודש',5)}</div>
+  <div class="card col"><div class="rowx sb"><h2>הסרגל של הליד שלכם</h2><button class="btn ghost sm" id="cp-copy">העתקת התוצאה</button></div><div id="cp-scale"></div><div class="col" id="cp-split" style="gap:10px"></div></div></div>`;
   persist(R,'cpl',()=>{
-    const n=k=>num(val(R,k)),r=cplCalc({deal:n('deal'),margin:Math.min(100,n('margin')),buys:n('buys')||1,close:Math.min(100,n('close')),share:Math.min(100,n('share')),want:n('want')});
-    $('#cp-big',R).textContent=ils(r.cpl);
-    $('#cp-line',R).innerHTML=`מעל <b style="color:var(--bad)">${ils(r.breakCpl)}</b> לליד אתם מפסידים על כל לקוח. הרווח מלקוח הוא ${ils(r.profit)}, ומתוכו ${ils(r.cac)} הולכים להביא אותו.`;
-    const tiles=[['לידים שצריך בחודש',Math.ceil(r.leads).toLocaleString('en-US')],['תקציב פרסום חודשי',ils(r.budget)],['החזר על כל שקל פרסום','x'+r.roas.toFixed(1)]];
-    $('#cp-tiles',R).innerHTML=tiles.map(([l,v])=>`<div class="card"><div class="mid" dir="ltr" style="text-align:right">${v}</div><div class="muted small">${l}</div></div>`).join('');
-    $('#cp-copy',R).onclick=e=>copy(`מחשבון הליד של Hookly:\nמחיר מקסימלי לליד: ${ils(r.cpl)}\nנקודת הפסד: ${ils(r.breakCpl)}\n${tiles.map(t=>t.join(': ')).join('\n')}`,e.target);
+    const n=k=>num(val(R,k)),share=Math.min(100,n('share')),r=cplCalc({deal:n('deal'),margin:Math.min(100,n('margin')),buys:n('buys')||1,close:Math.min(100,n('close')),share,want:n('want')});
+    $('#cp-hero',R).innerHTML=hero({ring:donut([[share,'#F2B134'],[100-share,'#34d399']],cnt('cp',r.cpl,'ils'),'מקסימום לליד'),
+      trio:[[cnt('cp1',Math.ceil(r.leads)),'לידים בחודש'],[cnt('cp2',r.budget,'ils'),'תקציב פרסום'],[cnt('cp3',r.roas,'x'),'החזר על כל שקל']],
+      leg:[['הולך לשיווק',ils(r.cac),'#F2B134'],['נשאר אצלכם',ils(r.profit-r.cac),'#34d399']],next:`מעל ${ils(r.breakCpl)} לליד אתם מפסידים על כל לקוח.`});
+    const w=r.breakCpl?r.cpl/r.breakCpl*80:0; // the bar runs to 125% of break-even, so break-even sits at 80%
+    $('#cp-scale',R).innerHTML=`<div style="position:relative;height:38px;border-radius:10px;overflow:hidden;display:flex;direction:ltr"><div style="width:${w}%;background:#34d399"></div><div style="width:${80-w}%;background:#F2B134"></div><div style="flex:1;background:#f87171"></div></div>
+    <div class="leg" style="margin-top:10px"><span><i style="background:#34d399"></i>רווחי, עד <b>${ils(r.cpl)}</b></span><span><i style="background:#F2B134"></i>אוכל את הרווח, עד <b>${ils(r.breakCpl)}</b></span><span><i style="background:#f87171"></i>הפסד</span></div>`;
+    const rows=[['רווח מלקוח',r.profit,'#34d399'],['מותר להשקיע בלקוח',r.cac,'#F2B134'],['מותר לשלם על ליד',r.cpl,'#7aa7ff']];
+    $('#cp-split',R).innerHTML=rows.map(([l,v,c])=>`<div class="col" style="gap:5px"><div class="rowx sb"><span>${l}</span><b style="font-family:var(--num)">${ils(v)}</b></div><div class="bar"><i style="width:${r.profit?Math.max(2,v/r.profit*100):0}%;background:${c}"></i></div></div>`).join('');
+    $('#cp-copy',R).onclick=e=>copy(`מחשבון הליד של Hookly:\nמחיר מקסימלי לליד: ${ils(r.cpl)}\nנקודת הפסד: ${ils(r.breakCpl)}\nלידים בחודש: ${Math.ceil(r.leads)}\nתקציב פרסום חודשי: ${ils(r.budget)}`,e.target);
+    live(R);
   });
 }});
 
@@ -314,23 +405,31 @@ const FORMATS=[
 ['דעה לא פופולרית',['דעה לא פופולרית על {t}.','{p}','אני יודע שזה נשמע הפוך ממה שלימדו אתכם.','אבל [ההוכחה או הדוגמה שלכם].','מסכימים או לא? כתבו לי. ומי שרוצה להעמיק, "{k}" בתגובות.']],
 ['שאלה שחוזרת',['שאלה ש{a} שואלים אותי כל הזמן: [השאלה].','התשובה הקצרה: {p}','התשובה הארוכה: [הסבר של שני משפטים].','ומה שאף אחד לא מספר: [פרט שמפתיע].','עוד שאלות? כתבו "{k}" ואענה אישית.']]];
 const wordsOf=s=>(s.trim().match(/\S+/g)||[]).length;
-TOOLS.push({id:'script',kw:'תסריט',n:'07',title:'תסריט וטלפרומפטר',h1:'תסריט לרילס, <b>וטלפרומפטר לצילום</b>',sub:'בוחרים מבנה, מקבלים תסריט, ומצלמים מול הטקסט הרץ על המסך.',
+TOOLS.push({id:'script',kw:'תסריט',n:'07',ic:'M4 5h16v14H4zM4 10h16M9 5v5M15 5v5',title:'תסריט וטלפרומפטר',h1:'תסריט לרילס, <b>וטלפרומפטר לצילום</b>',sub:'בוחרים מבנה, מקבלים תסריט, ומצלמים מול הטקסט הרץ על המסך.',
 init(R){
   let fi=db.get('script_f',0);
-  R.innerHTML=`<div class="card col"><div class="rowx" id="sr-f"></div><div class="grid g2">${F('t','נושא הסרטון','value="שיווק ברשתות"')}${F('a','למי הוא מדבר, ברבים','value="בעלי עסקים"')}</div>
+  const PARTS=['הוק','בעיה','המסר','הוכחה','קריאה לפעולה'];
+  R.innerHTML=`<div id="sr-hero"></div><div class="split"><div class="card col in"><div class="rowx" id="sr-f"></div><div class="grid g2">${F('t','נושא הסרטון','value="שיווק ברשתות"')}${F('a','למי הוא מדבר, ברבים','value="בעלי עסקים"')}</div>
   ${T('p','המסר המרכזי במשפט אחד','','מי שמפרסם רק כשיש לו זמן, נעלם ללקוחות בדיוק כשהם מחפשים.')}${F('k','מילת התגובה','value="מדריך"')}
   <button class="btn ghost" id="sr-gen" style="align-self:flex-start">בנייה מחדש מהשדות</button></div>
-  <div class="res"><div class="rowx" style="justify-content:space-between"><h2>התסריט</h2><span class="tag" id="sr-len"></span></div>
-  <textarea id="sr-txt" style="min-height:260px" aria-label="התסריט, אפשר לערוך"></textarea>
-  <div class="rowx"><button class="btn" id="sr-go">הפעלת טלפרומפטר</button><button class="btn ghost" id="sr-copy">העתקה</button></div></div>
+  <div class="card col"><div class="rowx sb"><h2>התסריט</h2><span class="muted small">אפשר לערוך חופשי</span></div>
+  <textarea id="sr-txt" style="min-height:300px" aria-label="התסריט, אפשר לערוך"></textarea>
+  <div class="rowx"><button class="btn gold" id="sr-go">הפעלת טלפרומפטר</button><button class="btn ghost" id="sr-copy">העתקה</button></div></div></div>
   <div id="sr-tp" hidden style="position:fixed;inset:0;background:#000;z-index:9;overflow:hidden">
     <div id="sr-roll" style="padding:55vh 7vw 100vh;font-size:clamp(30px,6.5vw,62px);font-weight:700;line-height:1.5;white-space:pre-wrap;text-align:center;will-change:transform"></div>
     <div style="position:fixed;inset:auto 0 0 0;padding:14px;background:#000c;display:flex;gap:12px;align-items:center;justify-content:center"><button class="btn sm" id="sr-pp">עצירה</button><label class="rowx small" style="flex-wrap:nowrap">מהירות<input type="range" id="sr-sp" min="20" max="160" value="70" style="width:150px;padding:0"></label><button class="btn ghost sm" id="sr-x">סגירה</button></div></div>`;
   const txt=$('#sr-txt',R),tp=$('#sr-tp',R),roll=$('#sr-roll',R);
   const gen=()=>FORMATS[fi][1].map(l=>l.replace(/\{(\w)\}/g,(_,k)=>val(R,k)||'['+{t:'נושא',a:'קהל',p:'המסר',k:'מילה'}[k]+']')).join('\n\n');
-  const len=()=>{const w=wordsOf(txt.value);$('#sr-len',R).textContent=`${w} מילים · כ-${Math.max(1,Math.round(w/2.3))} שניות`}; // shortcut: 2.3 spoken words a second is an estimate for Hebrew, tune after real takes
+  function top(){
+    const segs=txt.value.split(/\n\s*\n/).map(wordsOf).filter(Boolean),w=segs.reduce((a,b)=>a+b,0),sec=Math.max(1,Math.round(w/2.3)); // shortcut: 2.3 spoken words a second is an estimate for Hebrew, tune after real takes
+    $('#sr-hero',R).innerHTML=hero({ring:donut(segs.map((s,i)=>[s,PAL[i%PAL.length]]),cnt('sr',sec),'שניות בערך'),
+      trio:[[cnt('sr1',w),'מילים'],[cnt('sr2',segs.length),'חלקים'],[cnt('sr3',Math.round(segs[0]/2.3)||1),'שניות להוק']],
+      leg:segs.map((s,i)=>[PARTS[i]||'חלק '+(i+1),Math.round(s/2.3)+' שנ׳',PAL[i%PAL.length]]),next:sec>45?'ארוך מדי לרילס. קצרו עד 40 שניות.':sec<15?'קצר מאוד. הוסיפו דוגמה אחת.':'אורך טוב לרילס.',
+      extra:`<div style="display:flex;height:14px;border-radius:99px;overflow:hidden;direction:rtl">${segs.map((s,i)=>`<i style="flex:${s};background:${PAL[i%PAL.length]}"></i>`).join('')}</div>`});
+    live(R);
+  }
   const fdraw=()=>$('#sr-f',R).innerHTML=FORMATS.map((f,i)=>`<button class="chip${i===fi?' on':''}" data-f="${i}">${f[0]}</button>`).join('');
-  const build=()=>{txt.value=gen();db.set('script_txt',txt.value);len()};
+  const build=()=>{txt.value=gen();db.set('script_txt',txt.value);top()};
   let y=0,run=false,last=0;
   const tick=ts=>{if(tp.hidden)return;if(run){y+=(ts-last)/1000*+$('#sr-sp',R).value;roll.style.transform=`translateY(${-y}px)`;if(y>roll.scrollHeight)run=false}last=ts;requestAnimationFrame(tick)};
   R.addEventListener('click',e=>{
@@ -342,28 +441,33 @@ init(R){
     else if(b.id==='sr-pp'){run=!run;b.textContent=run?'עצירה':'המשך'}
     else if(b.id==='sr-x')tp.hidden=true;
   });
-  txt.addEventListener('input',e=>{e.stopPropagation();db.set('script_txt',txt.value);len()});
+  txt.addEventListener('input',e=>{e.stopPropagation();db.set('script_txt',txt.value);top()});
   fdraw();persist(R,'script');
-  const saved=db.get('script_txt','');if(saved){txt.value=saved;len()}else build();
+  const saved=db.get('script_txt','');if(saved){txt.value=saved;top()}else build();
 }});
 
 const waLink=p=>{const d=String(p).replace(/\D/g,'');return d?'https://wa.me/'+(d.startsWith('0')?'972'+d.slice(1):d):''};
-TOOLS.push({id:'crm',kw:'לוח',n:'08',title:'לוח הלידים',h1:'לוח לידים <b>שלא נותן לאף ליד ליפול</b>',sub:'כל ליד מקבל סטטוס, כפתור וואטסאפ וסימון אדום אם לא נגעתם בו יומיים. הכול נשמר אצלכם בדפדפן.',
+TOOLS.push({id:'crm',kw:'לוח',n:'08',ic:'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',title:'לוח הלידים',h1:'לוח לידים <b>שלא נותן לאף ליד ליפול</b>',sub:'כל ליד מקבל סטטוס, כפתור וואטסאפ וסימון אדום אם לא נגעתם בו יומיים. הכול נשמר אצלכם בדפדפן.',
 init(R){
-  const COLS=['חדש','דיברנו','הצעה נשלחה','נסגר','לא רלוונטי'],DAY=864e5;
+  const COLS=['חדש','דיברנו','הצעה נשלחה','נסגר','לא רלוונטי'],CC=['#7aa7ff','#F2B134','#b98cff','#34d399','#8b93a3'],DAY=864e5;
   let leads=db.get('crm',null)||[
     {id:1,name:'דוגמה: יעל כהן',phone:'0501234567',src:'אינסטגרם',val:3500,note:'ביקשה הצעה לחבילה חודשית',col:0,ts:Date.now()-3*DAY},
-    {id:2,name:'דוגמה: אבי לוי',phone:'0527654321',src:'המלצה',val:6000,note:'פגישה ביום שלישי',col:1,ts:Date.now()}];
+    {id:2,name:'דוגמה: אבי לוי',phone:'0527654321',src:'המלצה',val:6000,note:'פגישה ביום שלישי',col:1,ts:Date.now()},
+    {id:3,name:'דוגמה: סטודיו נועה',phone:'0541112233',src:'פייסבוק',val:4200,note:'מחכה לתשובה על ההצעה',col:2,ts:Date.now()-DAY},
+    {id:4,name:'דוגמה: דני פרץ',phone:'0539998877',src:'גוגל',val:2800,note:'',col:3,ts:Date.now()-5*DAY}];
   const save=()=>db.set('crm',leads);
-  R.innerHTML=`<form class="card grid g3" id="cr-form">${F('name','שם','required')}${F('phone','טלפון','inputmode="tel"')}${F('src','מאיפה הגיע','placeholder="אינסטגרם, המלצה"')}${N('val','שווי עסקה משוער','')}${F('note','הערה')}<div class="f"><span>&nbsp;</span><button class="btn">הוספת ליד</button></div></form>
-  <div class="grid g3" id="cr-sum"></div><div class="col" id="cr-board"></div>
+  R.innerHTML=`<div id="cr-hero"></div><details class="card" open><summary>ליד חדש</summary><form class="grid g3" id="cr-form" style="margin-top:12px">${F('name','שם','required')}${F('phone','טלפון','inputmode="tel"')}${F('src','מאיפה הגיע','placeholder="אינסטגרם, המלצה"')}${N('val','שווי עסקה משוער','')}${F('note','הערה')}<div class="f"><span>&nbsp;</span><button class="btn gold">הוספת ליד</button></div></form></details>
+  <div class="board" id="cr-board"></div>
   <div class="rowx"><button class="btn ghost sm" id="cr-csv">העתקה כטבלה לאקסל</button><button class="btn ghost sm" id="cr-clear">מחיקת הדוגמאות</button></div>`;
   function draw(){
-    const open=leads.filter(l=>l.col<3),stale=open.filter(l=>Date.now()-l.ts>2*DAY);
-    $('#cr-sum',R).innerHTML=[['לידים פתוחים',open.length],['שווי בצנרת',ils(open.reduce((a,l)=>a+(l.val||0),0))],['מחכים יותר מיומיים',stale.length]].map(([l,v],i)=>`<div class="card"><div class="mid" dir="ltr" style="text-align:right;${i===2&&v?'color:var(--bad)':''}">${v}</div><div class="muted small">${l}</div></div>`).join('');
-    $('#cr-board',R).innerHTML=COLS.map((c,ci)=>{const ls=leads.filter(l=>l.col===ci);return `<div class="col" style="gap:8px"><div class="rowx"><h3>${c}</h3><span class="tag">${ls.length}</span></div>${ls.map(l=>{const d=Math.floor((Date.now()-l.ts)/DAY),late=ci<3&&d>=2,wa=waLink(l.phone);return `<div class="card col" style="gap:8px;padding:14px;${late?'border-color:var(--bad)':''}"><div class="rowx" style="justify-content:space-between"><b>${esc(l.name)}</b><span class="small ${late?'':'muted'}" style="${late?'color:var(--bad)':''}">${d?`לפני ${d} ימים`:'היום'}</span></div>
-      <span class="muted small">${[l.src,l.val?ils(l.val):'',l.note].filter(Boolean).map(esc).join(' · ')}</span>
-      <div class="rowx">${wa?`<a class="btn sm" href="${wa}" data-touch="${l.id}">וואטסאפ</a>`:''}<button class="btn ghost sm" data-touch="${l.id}">נגעתי היום</button>${ci>0?`<button class="btn ghost sm" data-mv="${l.id}" data-d="-1">→ ${COLS[ci-1]}</button>`:''}${ci<COLS.length-1?`<button class="btn ghost sm" data-mv="${l.id}" data-d="1">${COLS[ci+1]} ←</button>`:''}<button class="btn ghost sm" data-del="${l.id}" aria-label="מחיקה">✕</button></div></div>`}).join('')||'<span class="muted small">ריק</span>'}</div>`}).join('');
+    const open=leads.filter(l=>l.col<3),stale=open.filter(l=>Date.now()-l.ts>2*DAY),won=leads.filter(l=>l.col===3),done=won.length+leads.filter(l=>l.col===4).length;
+    $('#cr-hero',R).innerHTML=hero({ring:donut(COLS.map((c,i)=>[leads.filter(l=>l.col===i).length,CC[i]]),cnt('cr',open.reduce((a,l)=>a+(l.val||0),0),'ils'),'שווי בצנרת'),
+      trio:[[cnt('cr1',open.length),'לידים פתוחים'],[stale.length?`<b style="color:var(--bad)">${stale.length}</b>`:cnt('cr2',0),'מחכים מעל יומיים'],[cnt('cr3',done?won.length/done*100:0,'pct'),'אחוז סגירה']],
+      leg:COLS.map((c,i)=>[c,leads.filter(l=>l.col===i).length,CC[i]]),next:stale.length?`לחזור עכשיו אל: ${esc(stale[0].name)}`:'אף ליד לא מחכה. כל הכבוד.'});
+    $('#cr-board',R).innerHTML=COLS.map((c,ci)=>{const ls=leads.filter(l=>l.col===ci);return `<div class="col" style="gap:8px;min-width:0"><div class="rowx sb" style="border-top:2px solid ${CC[ci]};padding-top:8px"><h3>${c}</h3><span class="tag grey">${ls.length}</span></div>${ls.map(l=>{const d=Math.floor((Date.now()-l.ts)/DAY),late=ci<3&&d>=2,wa=waLink(l.phone);return `<div class="card lift col" style="gap:8px;padding:12px;transition:transform .2s,border-color .2s;${late?'border-color:var(--bad)':''}"><div class="rowx sb" style="flex-wrap:nowrap"><b>${esc(l.name)}</b>${late?`<span class="tag red">${d} ימים</span>`:''}</div>
+      ${l.val?`<b style="font-family:var(--num);font-size:19px">${ils(l.val)}</b>`:''}<span class="muted small">${[l.src,l.note].filter(Boolean).map(esc).join(' · ')}</span>
+      <div class="rowx" style="gap:6px">${wa?`<a class="btn sm" href="${wa}" data-touch="${l.id}">וואטסאפ</a>`:''}<button class="btn ghost sm" data-touch="${l.id}">נגעתי</button>${ci>0?`<button class="btn ghost sm" data-mv="${l.id}" data-d="-1" aria-label="חזרה אל ${COLS[ci-1]}">→</button>`:''}${ci<COLS.length-1?`<button class="btn ghost sm" data-mv="${l.id}" data-d="1" aria-label="קדימה אל ${COLS[ci+1]}">←</button>`:''}<button class="btn ghost sm" data-del="${l.id}" aria-label="מחיקה">✕</button></div></div>`}).join('')||'<span class="muted small">ריק</span>'}</div>`}).join('');
+    live(R);
   }
   $('#cr-form',R).addEventListener('submit',e=>{
     e.preventDefault();const v=k=>val(R,k);if(!v('name'))return;
@@ -385,17 +489,17 @@ init(R){
 
 const VAT=.18; // Israeli VAT rate since 1.1.2025
 const quoteTotals=(items,vat)=>{const sub=items.reduce((a,i)=>a+num(i.p)*(num(i.q)||1),0);return {sub,vat:vat?sub*VAT:0,total:sub*(vat?1+VAT:1)}};
-TOOLS.push({id:'quote',kw:'הצעה',n:'09',title:'מחולל הצעות מחיר',h1:'הצעת מחיר ממותגת <b>בשתי דקות</b>',sub:'ממלאים פרטים ושורות, בוחרים צבע מותג, ומקבלים הצעה מעוצבת לשמירה כ-PDF.',
+TOOLS.push({id:'quote',kw:'הצעה',n:'09',ic:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',title:'מחולל הצעות מחיר',h1:'הצעת מחיר ממותגת <b>בשתי דקות</b>',sub:'ממלאים פרטים ושורות, בוחרים צבע מותג, ומקבלים הצעה מעוצבת לשמירה כ-PDF.',
 init(R){
   let items=db.get('quote_items',[{d:'ניהול קמפיינים חודשי',q:1,p:4000},{d:'יום צילום',q:1,p:1800}]);
-  R.innerHTML=`<style>.sheet{background:#fff;color:#1a1a1a;border-radius:14px;padding:34px 30px;display:flex;flex-direction:column;gap:22px;--b:#FBB818}.sheet h2{color:#1a1a1a}.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sheet th{text-align:start;font-size:13px;color:#777;border-bottom:2px solid var(--b);padding:8px 6px}.sheet td{padding:10px 6px;border-bottom:1px solid #e8e8e8}.sheet .num{text-align:left;direction:ltr;white-space:nowrap}.sheet .tot td{border:0;padding:5px 6px}.sheet .grand td{font-weight:900;font-size:21px;border-top:2px solid var(--b);padding-top:12px}
+  R.innerHTML=`<style>.sheet{background:#fff;color:#1a1a1a;border-radius:14px;padding:34px 30px;display:flex;flex-direction:column;gap:22px;--b:#F2B134}.sheet h2{color:#1a1a1a}.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sheet th{text-align:start;font-size:13px;color:#777;border-bottom:2px solid var(--b);padding:8px 6px}.sheet td{padding:10px 6px;border-bottom:1px solid #e8e8e8}.sheet .num{text-align:left;direction:ltr;white-space:nowrap}.sheet .tot td{border:0;padding:5px 6px}.sheet .grand td{font-weight:900;font-size:21px;border-top:2px solid var(--b);padding-top:12px}
   @media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;inset:0 0 auto 0;border-radius:0}}</style>
-  <div class="card col"><div class="grid g2">${F('me','שם העסק שלכם','value="העסק שלי"')}${F('client','שם הלקוח','value="לקוח לדוגמה"')}${F('title','כותרת ההצעה','value="הצעת מחיר לשיווק דיגיטלי"')}${F('valid','בתוקף עד','type="date"')}</div>
+  <div id="qt-hero"></div><div class="split"><div class="card col in"><div class="grid g2">${F('me','שם העסק שלכם','value="העסק שלי"')}${F('client','שם הלקוח','value="לקוח לדוגמה"')}${F('title','כותרת ההצעה','value="הצעת מחיר לשיווק דיגיטלי"')}${F('valid','בתוקף עד','type="date"')}</div>
   <div class="col" id="qt-items" style="gap:8px"></div><button class="btn ghost sm" id="qt-add" style="align-self:flex-start">הוספת שורה</button>
   ${T('terms','תנאים והערות','','תשלום: שוטף + 30. ההצעה אינה כוללת תקציב פרסום.')}
-  <div class="rowx">${S('vat','מע״מ',[[1,'להוסיף מע״מ 18%'],[0,'המחיר סופי, בלי מע״מ']])}<label class="f" style="width:110px"><span>צבע מותג</span><input id="f-color" data-k="color" type="color" value="#FBB818" style="padding:4px;height:48px"></label></div></div>
-  <div class="sheet" id="qt-sheet"></div>
-  <div class="rowx"><button class="btn" id="qt-print">הדפסה או שמירה כ-PDF</button><button class="btn ghost" id="qt-copy">העתקה כטקסט</button></div><p class="muted small" id="qt-msg"></p>`;
+  <div class="rowx">${S('vat','מע״מ',[[1,'להוסיף מע״מ 18%'],[0,'המחיר סופי, בלי מע״מ']])}<label class="f" style="width:110px"><span>צבע מותג</span><input id="f-color" data-k="color" type="color" value="#F2B134" style="padding:4px;height:44px"></label></div></div>
+  <div class="col"><div class="sheet" id="qt-sheet"></div>
+  <div class="rowx"><button class="btn gold" id="qt-print">הדפסה או שמירה כ-PDF</button><button class="btn ghost" id="qt-copy">העתקה כטקסט</button></div><p class="muted small" id="qt-msg"></p></div></div>`;
   const v=k=>val(R,k),box=$('#qt-items',R);
   const rows=()=>box.innerHTML=items.map((it,i)=>`<div class="rowx" style="flex-wrap:nowrap"><input aria-label="תיאור" data-i="${i}" data-p="d" value="${esc(it.d)}" placeholder="תיאור"><input aria-label="כמות" data-i="${i}" data-p="q" type="number" min="1" value="${it.q}" style="width:74px;flex:none"><input aria-label="מחיר" data-i="${i}" data-p="p" type="number" min="0" value="${it.p}" style="width:110px;flex:none"><button class="btn ghost sm" data-rm="${i}" aria-label="מחיקת שורה">✕</button></div>`).join('');
   function sheet(){
@@ -409,6 +513,10 @@ init(R){
     <tr class="tot grand"><td colspan="3">סה״כ לתשלום</td><td class="num">${ils(t.total)}</td></tr></tbody></table>
     <div style="font-size:14.5px;color:#444;white-space:pre-wrap">${esc(v('terms'))}${d?`\nההצעה בתוקף עד ${new Date(d).toLocaleDateString('he-IL')}.`:''}</div>
     <div class="rowx" style="justify-content:space-between;color:#777;font-size:14px;margin-top:20px"><span>חתימת הלקוח: ____________</span><span>תאריך: ____________</span></div>`;
+    $('#qt-hero',R).innerHTML=hero({ring:donut(items.map((i,k)=>[num(i.p)*(num(i.q)||1),PAL[k%PAL.length]]),cnt('qt',t.total,'ils'),'סה״כ לתשלום'),
+      trio:[[cnt('qt1',t.sub,'ils'),'לפני מע״מ'],[cnt('qt2',t.vat,'ils'),'מע״מ'],[cnt('qt3',items.length),'שורות']],
+      leg:items.filter(i=>i.d).map((i,k)=>[esc(i.d),ils(num(i.p)*(num(i.q)||1)),PAL[k%PAL.length]]),next:d?`בתוקף עד ${new Date(d).toLocaleDateString('he-IL')}`:'הוסיפו תאריך תוקף. הצעה עם תאריך נסגרת מהר יותר.'});
+    live(R);
     return t;
   }
   box.addEventListener('input',e=>{e.stopPropagation();const el=e.target;items[el.dataset.i][el.dataset.p]=el.value;db.set('quote_items',items);sheet()});
@@ -429,15 +537,15 @@ const PROMPTS={
 'מכירות':[['מענה להתנגדות','לקוח אמר לי: "[ההתנגדות]". תן לי 3 תשובות קצרות לוואטסאפ: אחת אמפתית, אחת עם שאלה, אחת עם הוכחה.'],['רצף מעקב','כתוב רצף של 5 הודעות וואטסאפ לליד שלא ענה, על פני 10 ימים. כל הודעה עד 3 שורות, ולכל אחת זווית אחרת.'],['תסריט שיחת מכירה','בנה תסריט לשיחת היכרות של 15 דקות: פתיחה, 5 שאלות אבחון, הצגת הפתרון, וסגירת הצעד הבא.'],['הצעת מחיר','נסח הצעת מחיר ל[שירות] בשלוש רמות. לכל רמה: מה כלול, למי היא מתאימה, ומחיר. הרמה האמצעית היא המומלצת.']],
 'שירות':[['מענה לביקורת שלילית','לקוח כתב: "[הביקורת]". כתוב תגובה פומבית מכבדת של עד 4 שורות, שלוקחת אחריות ומזמינה לשיחה פרטית.'],['הודעת קבלת פנים','כתוב הודעת וואטסאפ ללקוח חדש: תודה, מה קורה עכשיו, מה אני צריך ממנו, ומתי נדבר.'],['בקשת המלצה','כתוב הודעה קצרה ללקוח מרוצה שמבקשת המלצה, עם 3 שאלות מנחות שיקלו עליו לכתוב.'],['שאלות ותשובות','כתוב 10 שאלות נפוצות של לקוחות על העסק שלי, עם תשובה של עד שני משפטים לכל אחת.']],
 'ניהול':[['סיכום פגישה','הנה תמלול או רשימות מפגישה: [הדבקה]. סכם: החלטות, משימות עם אחראי ותאריך, ושאלות פתוחות.'],['תכנון שבוע','אלה המשימות שלי השבוע: [רשימה]. סדר אותן לפי השפעה על ההכנסות, וסמן מה אפשר לבטל או להעביר.'],['נוהל עבודה','כתוב נוהל עבודה מסודר ל[תהליך]: שלבים, מי אחראי, כמה זמן, ומה בודקים בסוף.'],['ניתוח מתחרים','אלה שלושה מתחרים שלי: [שמות או קישורים]. השווה הצעה, מחיר ומסר, והצע איפה אני יכול לבלוט.']]};
-TOOLS.push({id:'brain',kw:'מוח',n:'10',title:'המוח העסקי',h1:'מלמדים את ה-AI <b>להכיר את העסק שלכם</b>',sub:'ממלאים פעם אחת מי אתם. מקבלים קובץ הנחיות ועוד 20 פרומפטים שכבר כתובים על העסק שלכם.',
+TOOLS.push({id:'brain',kw:'מוח',n:'10',ic:'M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M6 6h12v12H6z',title:'המוח העסקי',h1:'מלמדים את ה-AI <b>להכיר את העסק שלכם</b>',sub:'ממלאים פעם אחת מי אתם. מקבלים קובץ הנחיות ועוד 20 פרומפטים שכבר כתובים על העסק שלכם.',
 init(R){
-  let cat=Object.keys(PROMPTS)[0];
-  R.innerHTML=`<div class="card col"><div class="grid g2">${F('biz','שם העסק','placeholder="שם העסק"')}${F('field','תחום','placeholder="לדוגמה: עיצוב פנים"')}</div>
+  const cats=Object.keys(PROMPTS),KEYS=['biz','field','offer','aud','diff'];let cat=cats[0];
+  R.innerHTML=`<div id="br-hero"></div><div class="split"><div class="card col in"><div class="grid g2">${F('biz','שם העסק','placeholder="שם העסק"')}${F('field','תחום','placeholder="לדוגמה: עיצוב פנים"')}</div>
   ${T('offer','מה אתם מוכרים ובכמה','שירותים, חבילות ומחירים')}${T('aud','מי הלקוח האידיאלי','גיל, מצב, מה כואב לו, מה הוא רוצה')}${T('diff','למה בוחרים דווקא בכם','ניסיון, שיטה, תוצאות אמיתיות')}
   ${S('tone','איך אתם מדברים',[['ישיר וחד, בגובה העיניים','ישיר וחד'],['חם ואישי','חם ואישי'],['מקצועי ורשמי','מקצועי ורשמי'],['קליל עם הומור','קליל עם הומור']])}</div>
-  <div class="res"><div class="rowx" style="justify-content:space-between"><h2>קובץ המוח שלכם</h2><button class="btn" id="br-copy">העתקה</button></div><div class="out" id="br-out" style="max-height:260px"></div>
-  <p class="muted small">מדביקים פעם אחת בהוראות המותאמות של ChatGPT או בפרויקט ב-Claude, ומאותו רגע כל תשובה מכירה את העסק.</p></div>
-  <h2>20 פרומפטים מוכנים</h2><div class="rowx" id="br-cats"></div><div class="col" id="br-list" style="gap:8px"></div>`;
+  <div class="card col"><div class="rowx sb"><h2>קובץ המוח שלכם</h2><button class="btn gold sm" id="br-copy">העתקה</button></div><div class="out" id="br-out" style="max-height:330px"></div>
+  <p class="muted small">מדביקים פעם אחת בהוראות המותאמות של ChatGPT או בפרויקט ב-Claude, ומאותו רגע כל תשובה מכירה את העסק.</p></div></div>
+  <div class="rowx sb"><h2>20 פרומפטים מוכנים</h2><div class="rowx" id="br-cats"></div></div><div class="grid g2" id="br-list"></div>`;
   const v=k=>val(R,k);
   const brain=()=>`אתה עוזר שיווק ועסקים של ${v('biz')||'[שם העסק]'}, עסק בתחום ${v('field')||'[תחום]'}.
 
@@ -455,18 +563,26 @@ ${v('diff')||'[הבידול]'}
 - משפטים קצרים. בלי קלישאות שיווקיות ובלי הבטחות שאי אפשר לעמוד בהן.
 - כל טקסט שיווקי בנוי כך: כאב, פתרון, קריאה אחת ברורה לפעולה.
 - אם חסר לך מידע, שאל שאלה אחת לפני שאתה כותב.`;
+  function list(){
+    $('#br-cats',R).innerHTML=cats.map((c,i)=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+    const col=PAL[cats.indexOf(cat)];
+    $('#br-list',R).innerHTML=PROMPTS[cat].map(([n,p],i)=>`<div class="card lift col" style="gap:8px;padding:14px;border-top:2px solid ${col};transition:transform .2s,border-color .2s"><div class="rowx sb" style="flex-wrap:nowrap"><b>${n}</b><button class="btn ghost sm" data-p="${i}">העתקה עם המוח</button></div><span class="muted small">${p}</span></div>`).join('');
+  }
   function draw(){
+    const n=filled(R,KEYS),pct=n/KEYS.length*100;
     $('#br-out',R).textContent=brain();
-    $('#br-cats',R).innerHTML=Object.keys(PROMPTS).map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
-    $('#br-list',R).innerHTML=PROMPTS[cat].map(([n,p],i)=>`<div class="card col" style="gap:8px;padding:14px"><div class="rowx" style="justify-content:space-between"><b>${n}</b><button class="btn ghost sm" data-p="${i}">העתקה עם המוח</button></div><span class="muted small">${p}</span></div>`).join('');
+    $('#br-hero',R).innerHTML=hero({ring:donut([[pct,pct<60?'#F2B134':'#34d399']],cnt('br',pct,'int'),'אחוז מהמוח מלא',190,100),
+      trio:[[cnt('br1',20),'פרומפטים מוכנים'],[cnt('br2',cats.length),'תחומים'],[cnt('br3',n),`מתוך ${KEYS.length} שדות`]],
+      leg:cats.map((c,i)=>[c,PROMPTS[c].length,PAL[i]]),next:pct<100?'מלאו את כל השדות. ככל שהמוח מלא יותר, התשובות מדויקות יותר.':'המוח מלא. העתיקו והדביקו ב-AI שלכם.'});
+    live(R);
   }
   R.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.c){cat=b.dataset.c;draw()}
+    if(b.dataset.c){cat=b.dataset.c;list()}
     else if(b.dataset.p)copy(brain()+'\n\nהמשימה:\n'+PROMPTS[cat][+b.dataset.p][1],b);
     else if(b.id==='br-copy')copy(brain(),b);
   });
-  persist(R,'brain',draw);
+  list();persist(R,'brain',draw);
 }});
 
 window.SINGLE='';mount();

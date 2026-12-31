@@ -5,64 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>המוח העסקי | Hookly</title>
 <meta name="claude:search" content="המוח העסקי: כלי חינמי של Hookly לבעלי עסקים, עובד בדפדפן בלי הרשמה. עיצוב כהה בשחור וזהב, בעברית.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Rubik:wght@500;700;800&display=swap">
 <style>
 :root{
-  /* layout: one dark column, max 860px; each tool = inputs on top, one big gold answer below */
-  --ink:#0b0b0a; --panel:#161512; --panel2:#1f1d18; --line:#2c2a24; --cream:#f3ead8; --muted:#a59d8c; --gold:#FBB818;
-  --good:#7fc58a; --bad:#f0715d;
-  --font:'Heebo',system-ui,'Arial Hebrew',Arial,sans-serif;
+  /* Hookly OS language: near-black page, slate panels, one gold accent; every result opens with a ring and three big numbers */
+  --ink:#0D0C0B; --panel:#131418; --panel2:#1a1c22; --line:#25272f; --cream:#F3EEE6; --muted:#8f939d; --gold:#F2B134;
+  --g1:#E6AD38; --g2:#DB9F3B; --g3:#C2630F; --good:#34d399; --blue:#7aa7ff; --bad:#f87171;
+  --font:'Heebo',system-ui,'Arial Hebrew',Arial,sans-serif; --num:'Rubik','Heebo',system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--ink);color:var(--cream);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:24px 18px 72px;display:flex;flex-direction:column;gap:28px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo svg,.logo img{width:118px;height:auto;display:block}
+body{background:var(--ink);color:var(--cream);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 72px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:104px;height:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--cream);text-decoration:none;white-space:nowrap}
+.pill.mini{padding:2px 8px;font-size:11px;color:var(--muted);font-family:var(--num);font-weight:500}
+a.pill:hover{border-color:var(--gold)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 #34d39966;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
 a{color:var(--gold)}
-.back{color:var(--muted);text-decoration:none;font-size:15px}
-.back:hover{color:var(--cream)}
-.kick{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.04em}
-h1{font-size:clamp(32px,7vw,56px);font-weight:900;line-height:1.06;margin:6px 0 10px;text-wrap:balance}
-h1 b,h2 b{color:var(--gold)}
-h2{font-size:clamp(21px,3.4vw,27px);font-weight:900;margin:0;line-height:1.2;text-wrap:balance}
-h3{font-size:17px;font-weight:700;margin:0}
-p{margin:0;max-width:64ch}
-.lede{color:var(--muted);font-size:19px}
-.muted{color:var(--muted)} .small{font-size:14px} .gold{color:var(--gold)}
-.col{display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--num);font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.12;margin:0 0 4px;text-wrap:balance}
+h1 b,h2 b{background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--num);font-size:18px;font-weight:700;margin:0;line-height:1.25;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:0}
+p{margin:0;max-width:66ch}
+.lede{color:var(--muted);font-size:16px}
+.muted{color:var(--muted)} .small{font-size:13.5px} .gold{color:var(--gold)}
+.col{display:flex;flex-direction:column;gap:14px}
 .rowx{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sb{justify-content:space-between}
 .grid{display:grid;gap:12px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}
-.f>span{font-size:14.5px;color:var(--muted)}
-input,select,textarea{font:inherit;color:var(--cream);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
-textarea{min-height:92px;resize:vertical;line-height:1.5}
+.f>span{font-size:13.5px;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--cream);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#3a3d47}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--gold);color:#141204;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn{font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--cream);color:#111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));color:#161006;box-shadow:0 6px 22px #c2630f33}
+.btn.ghost{background:var(--panel);color:var(--cream);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
-.res{background:linear-gradient(180deg,#1d1a10,#141310);border:1px solid #4a3c12;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:16px}
-.big{font-size:clamp(44px,12vw,92px);font-weight:900;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
-.mid{font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
-.chip{font:inherit;font-size:14.5px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:99px;padding:7px 14px}
-.chip.on{background:var(--gold);color:#141204;border-color:var(--gold);font-weight:700}
-.out{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15.5px;line-height:1.65;max-height:520px;overflow:auto}
-.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid #4a3c12;color:var(--gold);border-radius:8px;padding:2px 9px}
-ol.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+/* hero: ring + three numbers + legend + one next step */
+.hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px;background:radial-gradient(520px 300px at 100% 0,#f2b1341f,transparent 70%),var(--panel);overflow:hidden}
+.ring{position:relative;aspect-ratio:1;flex:none;filter:drop-shadow(0 0 22px #f2b13433)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:9}
+.ring .trk{stroke:#23252d}
+.ring .seg{stroke-linecap:butt;animation:draw 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes draw{from{stroke-dasharray:0 264}}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18%}
+.rc b{font-family:var(--num);font-weight:800;font-size:clamp(17px,2.3vw,24px);line-height:1.05;font-variant-numeric:tabular-nums;direction:ltr}
+.rc span{font-size:12.5px;color:var(--muted);margin-top:3px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#0f1014;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;min-width:0;transition:transform .2s,border-color .2s}
+.tile:hover,.lift:hover{transform:translateY(-3px);border-color:#4a3c12}
+.tile b{display:block;font-family:var(--num);font-weight:800;font-size:clamp(19px,2.8vw,28px);line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr}
+.tile span{font-size:12.5px;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.leg b{color:var(--cream);font-family:var(--num)}
+.next{border:1px solid #6b5416;background:#f2b13414;color:var(--gold);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14.5px}
+.hb{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{height:8px;border-radius:99px;background:#23252d;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--gold));border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.chip{font:inherit;font-size:13.5px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:99px;padding:7px 14px;transition:border-color .15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--cream);color:#111;border-color:var(--cream);font-weight:700}
+.out{white-space:pre-wrap;background:#0f1014;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14.5px;line-height:1.65;max-height:480px;overflow:auto}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#f2b1341c;color:var(--gold);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag.red{background:#f871711f;color:var(--bad)} .tag.green{background:#34d3991f;color:var(--good)} .tag.grey{background:#ffffff10;color:var(--muted)}
+ol.steps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}
+.ico{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 6px 18px #c2630f44}
+.ico svg{width:21px;height:21px;fill:none;stroke:#1a1206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hub a,.hub div.t{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hub a:hover{border-color:var(--gold)}
-.hub .n{color:var(--gold);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
-.hub h3{font-size:20px;font-weight:900;line-height:1.2}
-.cta{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-@media (max-width:600px){.g2,.g3,.hub{grid-template-columns:1fr}}
+.hub a,.hub div.t{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;text-decoration:none;color:var(--cream);background:linear-gradient(180deg,#f2b1340f,transparent 46%),var(--panel);border:1px solid var(--line);border-top:2px solid var(--g3);border-radius:16px;padding:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.hub a:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 34px #0009}
+.hub h3{font-family:var(--num);font-size:17px}
+.cta{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:radial-gradient(420px 200px at 0 100%,#f2b1341a,transparent 70%),var(--panel)}
+details>summary{cursor:pointer;font-weight:700}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}.hero{grid-template-columns:1fr;justify-items:center;padding:18px 14px}.hb{width:100%}.hub{grid-template-columns:1fr}.tile{padding:12px 6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.settled .seg{animation:none}
+.bubble{max-width:82%;padding:9px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.bubble.me{align-self:flex-start;background:linear-gradient(180deg,var(--g1),var(--g2));color:#161006;border-end-start-radius:4px}
+.bubble.them{align-self:flex-end;background:var(--panel2);border:1px solid var(--line);border-end-end-radius:4px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+@media (max-width:600px){.board{grid-template-columns:1fr}}
+.hub .ico{grid-row:1/4}
+.hub .tag{justify-self:start;margin-top:4px}
+@media (max-width:600px){.top .pill:has(+ .pill){display:none}}
 </style>
 </head>
 <body>
@@ -101,19 +140,44 @@ function persist(R,key,cb){
   R.addEventListener('input',()=>{const o={};$$('[data-k]',R).forEach(e=>o[e.dataset.k]=e.value);db.set(key,o);cb&&cb()});
   cb&&cb();
 }
+// --- OS-style visuals ---
+const PAL=['#F2B134','#7aa7ff','#34d399','#f87171','#C2630F','#8b93a3','#b98cff'];
+const FMT={ils:n=>ils(n),int:n=>Math.round(n).toLocaleString('en-US'),pct:n=>n.toFixed(1)+'%',x:n=>'x'+n.toFixed(1)};
+const LAST={};
+// number that counts up from its previous value; call live(root) after writing the html
+const cnt=(key,to,f='int')=>`<b data-cnt="${key}" data-to="${to}" data-f="${f}">${FMT[f](to)}</b>`;
+function live(R,settle=true){
+  if(settle)setTimeout(()=>R.classList.add('settled'),1100); // rings draw in once, not on every keystroke
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  $$('[data-cnt]',R).forEach(e=>{
+    const to=+e.dataset.to,from=LAST[e.dataset.cnt]??0,f=FMT[e.dataset.f],t0=performance.now();LAST[e.dataset.cnt]=to;
+    if(from===to)return;
+    const step=t=>{const k=Math.min(1,(t-t0)/600),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=f(v);if(k<1&&e.isConnected)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+// segs: [[value,color]]; a single [pct,color] with total=100 draws a gauge
+function donut(segs,center,sub,size=210,total){
+  const c=2*Math.PI*42,tot=total||segs.reduce((a,s)=>a+s[0],0)||1;let off=0;
+  return `<div class="ring" style="width:${size}px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/>${segs.map(([v,col])=>{const len=Math.max(0,v)/tot*c,h=len>1.5?`<circle cx="50" cy="50" r="42" class="seg" stroke="${col}" stroke-dasharray="${len-1} ${c}" stroke-dashoffset="${-off}"/>`:'';off+=len;return h}).join('')}</svg><div class="rc">${center}<span>${sub}</span></div></div>`;
+}
+const hero=o=>`<section class="hero">${o.ring}<div class="hb"><div class="trio">${o.trio.map(([v,l])=>`<div class="tile">${v}<span>${l}</span></div>`).join('')}</div>${o.leg?`<div class="leg">${o.leg.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${v}</b></span>`).join('')}</div>`:''}${o.next?`<div class="next">${o.next}</div>`:''}${o.extra||''}</div></section>`;
+const icon=d=>`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></span>`;
+const filled=(R,keys)=>keys.filter(k=>val(R,k)).length;
 function mount(){
   const app=$('#app'),logo=$('#logo').innerHTML,single=window.SINGLE;
-  const cta=`<div class="cta"><h2>רוצים שנבנה את זה אצלכם <b>כמערכת שעובדת לבד?</b></h2><p class="muted">Hookly בונה לעסקים קמפיינים, סוכני AI ואוטומציות. שלחו הודעה ונחזור אליכם.</p><a class="btn" href="https://www.instagram.com/omer_naim12/">הודעה לעומר באינסטגרם</a></div>`;
+  const bar=back=>`<div class="top"><a class="brand" href="${single?'https://www.instagram.com/omer_naim12/':'#'}"><span class="logo">${logo}</span><span class="pill mini">tools</span></a><div class="rowx"><span class="pill"><span class="dot"></span>חינם · בלי הרשמה</span>${back?'<a class="pill" href="#">כל הכלים</a>':''}</div></div>`;
+  const cta=`<div class="cta"><div class="col" style="gap:4px"><h2>רוצים את זה אצלכם <b>כמערכת שעובדת לבד?</b></h2><span class="muted small">Hookly בונה לעסקים קמפיינים, סוכני AI ואוטומציות.</span></div><a class="btn gold" href="https://www.instagram.com/omer_naim12/">הודעה לעומר באינסטגרם</a></div>`;
   function show(){
     const t=TOOLS.find(t=>t.id===(single||location.hash.slice(1)));
     if(!t){
-      app.innerHTML=`<div class="top"><div class="logo">${logo}</div></div>
-      <header><div class="kick">10 מוצרי חדירה</div><h1>כלים שנותנים במתנה <b>תמורת עוקב</b></h1><p class="lede">כל כלי עובד בדפדפן, בלי הרשמה ובלי עלות הפעלה. מילת התגובה מופיעה על כל כרטיס.</p></header>
-      <div class="hub"><div class="t"><span class="n">01 · תגובה: פגישה</span><h3>מקליט הפגישות</h3><span class="muted small">קיים. אפליקציה שמסכמת פגישות לטלגרם.</span></div>
-      ${TOOLS.map(t=>`<a href="#${t.id}"><span class="n">${t.n} · תגובה: ${t.kw}</span><h3>${t.title}</h3><span class="muted small">${t.sub}</span></a>`).join('')}</div>`;
+      app.innerHTML=`${bar()}<header><h1>כלים חינמיים <b>לעסק שרוצה לגדול</b></h1><p class="lede">עובדים בדפדפן, בלי הרשמה. בוחרים כלי ומקבלים תוצאה בתוך דקה.</p></header>
+      ${hero({ring:donut(TOOLS.map((t,i)=>[1,PAL[i%PAL.length]]).concat([[1,PAL[5]]]),cnt('hub',TOOLS.length+1),'כלים'),trio:[[cnt('hub0',0,'ils'),'עלות'],[cnt('hub1',60),'שניות לתוצאה'],[cnt('hub2',0),'הרשמות']],next:'התחילו ממחשבון הדליפה: שש שאלות ומספר אחד.'})}
+      <div class="hub"><div class="t">${icon('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3')}<h3>מקליט הפגישות</h3><span class="muted small">אפליקציה שמסכמת כל פגישה ושולחת משימות לטלגרם.</span><span class="tag grey" style="align-self:flex-start">תגובה: פגישה</span></div>
+      ${TOOLS.map(t=>`<a href="#${t.id}">${icon(t.ic)}<h3>${t.title}</h3><span class="muted small">${t.sub}</span><span class="tag" style="align-self:flex-start">תגובה: ${t.kw}</span></a>`).join('')}</div>${cta}`;
+      live(app,false);
     }else{
-      app.innerHTML=`<div class="top"><div class="logo">${logo}</div>${single?'':'<a class="back" href="#">כל הכלים ←</a>'}</div>
-      <header><div class="kick">מתנה מ-Hookly</div><h1>${t.h1||t.title}</h1><p class="lede">${t.sub}</p></header><div class="col" id="tool"></div>${cta}`;
+      app.innerHTML=`${bar(!single)}<header class="rowx" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">${icon(t.ic)}<div><h1>${t.h1||t.title}</h1><p class="lede">${t.sub}</p></div></header><div class="col" id="tool"></div>${cta}`;
       t.init($('#tool'));
     }
     scrollTo(0,0);
@@ -127,15 +191,15 @@ const PROMPTS={
 'מכירות':[['מענה להתנגדות','לקוח אמר לי: "[ההתנגדות]". תן לי 3 תשובות קצרות לוואטסאפ: אחת אמפתית, אחת עם שאלה, אחת עם הוכחה.'],['רצף מעקב','כתוב רצף של 5 הודעות וואטסאפ לליד שלא ענה, על פני 10 ימים. כל הודעה עד 3 שורות, ולכל אחת זווית אחרת.'],['תסריט שיחת מכירה','בנה תסריט לשיחת היכרות של 15 דקות: פתיחה, 5 שאלות אבחון, הצגת הפתרון, וסגירת הצעד הבא.'],['הצעת מחיר','נסח הצעת מחיר ל[שירות] בשלוש רמות. לכל רמה: מה כלול, למי היא מתאימה, ומחיר. הרמה האמצעית היא המומלצת.']],
 'שירות':[['מענה לביקורת שלילית','לקוח כתב: "[הביקורת]". כתוב תגובה פומבית מכבדת של עד 4 שורות, שלוקחת אחריות ומזמינה לשיחה פרטית.'],['הודעת קבלת פנים','כתוב הודעת וואטסאפ ללקוח חדש: תודה, מה קורה עכשיו, מה אני צריך ממנו, ומתי נדבר.'],['בקשת המלצה','כתוב הודעה קצרה ללקוח מרוצה שמבקשת המלצה, עם 3 שאלות מנחות שיקלו עליו לכתוב.'],['שאלות ותשובות','כתוב 10 שאלות נפוצות של לקוחות על העסק שלי, עם תשובה של עד שני משפטים לכל אחת.']],
 'ניהול':[['סיכום פגישה','הנה תמלול או רשימות מפגישה: [הדבקה]. סכם: החלטות, משימות עם אחראי ותאריך, ושאלות פתוחות.'],['תכנון שבוע','אלה המשימות שלי השבוע: [רשימה]. סדר אותן לפי השפעה על ההכנסות, וסמן מה אפשר לבטל או להעביר.'],['נוהל עבודה','כתוב נוהל עבודה מסודר ל[תהליך]: שלבים, מי אחראי, כמה זמן, ומה בודקים בסוף.'],['ניתוח מתחרים','אלה שלושה מתחרים שלי: [שמות או קישורים]. השווה הצעה, מחיר ומסר, והצע איפה אני יכול לבלוט.']]};
-TOOLS.push({id:'brain',kw:'מוח',n:'10',title:'המוח העסקי',h1:'מלמדים את ה-AI <b>להכיר את העסק שלכם</b>',sub:'ממלאים פעם אחת מי אתם. מקבלים קובץ הנחיות ועוד 20 פרומפטים שכבר כתובים על העסק שלכם.',
+TOOLS.push({id:'brain',kw:'מוח',n:'10',ic:'M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M6 6h12v12H6z',title:'המוח העסקי',h1:'מלמדים את ה-AI <b>להכיר את העסק שלכם</b>',sub:'ממלאים פעם אחת מי אתם. מקבלים קובץ הנחיות ועוד 20 פרומפטים שכבר כתובים על העסק שלכם.',
 init(R){
-  let cat=Object.keys(PROMPTS)[0];
-  R.innerHTML=`<div class="card col"><div class="grid g2">${F('biz','שם העסק','placeholder="שם העסק"')}${F('field','תחום','placeholder="לדוגמה: עיצוב פנים"')}</div>
+  const cats=Object.keys(PROMPTS),KEYS=['biz','field','offer','aud','diff'];let cat=cats[0];
+  R.innerHTML=`<div id="br-hero"></div><div class="split"><div class="card col in"><div class="grid g2">${F('biz','שם העסק','placeholder="שם העסק"')}${F('field','תחום','placeholder="לדוגמה: עיצוב פנים"')}</div>
   ${T('offer','מה אתם מוכרים ובכמה','שירותים, חבילות ומחירים')}${T('aud','מי הלקוח האידיאלי','גיל, מצב, מה כואב לו, מה הוא רוצה')}${T('diff','למה בוחרים דווקא בכם','ניסיון, שיטה, תוצאות אמיתיות')}
   ${S('tone','איך אתם מדברים',[['ישיר וחד, בגובה העיניים','ישיר וחד'],['חם ואישי','חם ואישי'],['מקצועי ורשמי','מקצועי ורשמי'],['קליל עם הומור','קליל עם הומור']])}</div>
-  <div class="res"><div class="rowx" style="justify-content:space-between"><h2>קובץ המוח שלכם</h2><button class="btn" id="br-copy">העתקה</button></div><div class="out" id="br-out" style="max-height:260px"></div>
-  <p class="muted small">מדביקים פעם אחת בהוראות המותאמות של ChatGPT או בפרויקט ב-Claude, ומאותו רגע כל תשובה מכירה את העסק.</p></div>
-  <h2>20 פרומפטים מוכנים</h2><div class="rowx" id="br-cats"></div><div class="col" id="br-list" style="gap:8px"></div>`;
+  <div class="card col"><div class="rowx sb"><h2>קובץ המוח שלכם</h2><button class="btn gold sm" id="br-copy">העתקה</button></div><div class="out" id="br-out" style="max-height:330px"></div>
+  <p class="muted small">מדביקים פעם אחת בהוראות המותאמות של ChatGPT או בפרויקט ב-Claude, ומאותו רגע כל תשובה מכירה את העסק.</p></div></div>
+  <div class="rowx sb"><h2>20 פרומפטים מוכנים</h2><div class="rowx" id="br-cats"></div></div><div class="grid g2" id="br-list"></div>`;
   const v=k=>val(R,k);
   const brain=()=>`אתה עוזר שיווק ועסקים של ${v('biz')||'[שם העסק]'}, עסק בתחום ${v('field')||'[תחום]'}.
 
@@ -153,18 +217,26 @@ ${v('diff')||'[הבידול]'}
 - משפטים קצרים. בלי קלישאות שיווקיות ובלי הבטחות שאי אפשר לעמוד בהן.
 - כל טקסט שיווקי בנוי כך: כאב, פתרון, קריאה אחת ברורה לפעולה.
 - אם חסר לך מידע, שאל שאלה אחת לפני שאתה כותב.`;
+  function list(){
+    $('#br-cats',R).innerHTML=cats.map((c,i)=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+    const col=PAL[cats.indexOf(cat)];
+    $('#br-list',R).innerHTML=PROMPTS[cat].map(([n,p],i)=>`<div class="card lift col" style="gap:8px;padding:14px;border-top:2px solid ${col};transition:transform .2s,border-color .2s"><div class="rowx sb" style="flex-wrap:nowrap"><b>${n}</b><button class="btn ghost sm" data-p="${i}">העתקה עם המוח</button></div><span class="muted small">${p}</span></div>`).join('');
+  }
   function draw(){
+    const n=filled(R,KEYS),pct=n/KEYS.length*100;
     $('#br-out',R).textContent=brain();
-    $('#br-cats',R).innerHTML=Object.keys(PROMPTS).map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
-    $('#br-list',R).innerHTML=PROMPTS[cat].map(([n,p],i)=>`<div class="card col" style="gap:8px;padding:14px"><div class="rowx" style="justify-content:space-between"><b>${n}</b><button class="btn ghost sm" data-p="${i}">העתקה עם המוח</button></div><span class="muted small">${p}</span></div>`).join('');
+    $('#br-hero',R).innerHTML=hero({ring:donut([[pct,pct<60?'#F2B134':'#34d399']],cnt('br',pct,'int'),'אחוז מהמוח מלא',190,100),
+      trio:[[cnt('br1',20),'פרומפטים מוכנים'],[cnt('br2',cats.length),'תחומים'],[cnt('br3',n),`מתוך ${KEYS.length} שדות`]],
+      leg:cats.map((c,i)=>[c,PROMPTS[c].length,PAL[i]]),next:pct<100?'מלאו את כל השדות. ככל שהמוח מלא יותר, התשובות מדויקות יותר.':'המוח מלא. העתיקו והדביקו ב-AI שלכם.'});
+    live(R);
   }
   R.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.c){cat=b.dataset.c;draw()}
+    if(b.dataset.c){cat=b.dataset.c;list()}
     else if(b.dataset.p)copy(brain()+'\n\nהמשימה:\n'+PROMPTS[cat][+b.dataset.p][1],b);
     else if(b.id==='br-copy')copy(brain(),b);
   });
-  persist(R,'brain',draw);
+  list();persist(R,'brain',draw);
 }});
 
 window.SINGLE='brain';mount();
